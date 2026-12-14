@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-width: 320px;
+    font-family: "Manrope", sans-serif;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role="button"], [role="tab"]):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(#dfe5da 1px, transparent 1px),
+      linear-gradient(90deg, #dfe5da 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to right, black, transparent 85%);
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid #dfe5da;
+    border-radius: 999px;
+    background: white;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.75rem;
+    box-shadow: 0 3px 12px rgb(43 61 39 / 4%);
+  }
+
+  .primary-button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.9rem;
+    background: #294533;
+    padding: 0.75rem 1.3rem;
+    color: #efffc4;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 #13291b;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .primary-button:not(:disabled):hover {
+    background: #34583e;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 0 #13291b;
+  }
+
+  .primary-button:not(:disabled):active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #13291b;
+  }
+}
