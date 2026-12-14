@@ -1,6 +1,0 @@
-# StudyGame
-
-```
-npm install
-npm run dev
-```

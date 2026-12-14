@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f6f8f3; --card:#fff; --line:#dfe5da; --ink:#1a2a1f; --muted:#6b7a6c;
+  --green:#294533; --green-d:#13291b; --green-m:#3f6149; --lime:#d9f96b; --lime-s:#e9f7c0; --ok:#3f8a4f; --bad:#c9503f;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-width:320px;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:where(a,button):focus-visible{outline:2px solid var(--green);outline-offset:2px}
+svg{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hidden{display:none!important}
+
+/* shared */
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.logo i{width:44px;height:44px;border-radius:14px;background:var(--green);color:var(--lime);display:grid;place-items:center;font-size:22px;box-shadow:0 4px 0 #9ad24a}
+.pill{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;background:#fff;padding:.6rem .95rem;font-size:.78rem;font-weight:600;box-shadow:0 3px 12px rgb(43 61 39/4%)}
+.pill svg{color:#e2603f;font-size:15px}
+.btn{display:inline-flex;min-height:3rem;align-items:center;justify-content:center;gap:.55rem;border-radius:.9rem;background:var(--green);padding:.75rem 1.3rem;color:#efffc4;font-size:.8125rem;font-weight:800;box-shadow:0 4px 0 var(--green-d);transition:transform .16s,box-shadow .16s,background .16s}
+.btn:not(:disabled):hover{background:#34583e;transform:translateY(-1px);box-shadow:0 5px 0 var(--green-d)}
+.btn:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.btn:disabled{background:#d7ded3;color:#9aa89c;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn.ghost:not(:disabled):hover{background:#fff;box-shadow:0 4px 0 var(--line)}
+.btn.sm{min-height:2.6rem;padding:.55rem 1.1rem;border-radius:.8rem}
+.tag{display:inline-block;background:var(--lime-s);color:var(--green-m);font-size:.6rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:.4rem .7rem;border-radius:999px}
+
+/* landing */
+.top{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1260px;margin:auto;padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top nav{display:flex;gap:2rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.top nav a{text-decoration:none;color:inherit}.top nav a:first-child{color:var(--ink);font-weight:700}
+.top nav a:hover{color:var(--ink)}
+.top .r{display:flex;gap:.8rem;align-items:center}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#dfe5da 1px,transparent 1px),linear-gradient(90deg,#dfe5da 1px,transparent 1px);background-size:42px 42px;opacity:.55;-webkit-mask-image:linear-gradient(to right,#000,transparent 85%);mask-image:linear-gradient(to right,#000,transparent 85%)}
+.hero .in{position:relative;max-width:1260px;margin:auto;padding:5rem 1.5rem 5.5rem;display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:.6rem 1rem;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 3px 12px rgb(43 61 39/5%)}
+h1{font-size:clamp(2.8rem,6.4vw,5.2rem);line-height:.98;font-weight:800;letter-spacing:-.05em;margin:1.8rem 0 1.5rem}
+h1 span{color:var(--green-m);background:linear-gradient(transparent 82%,var(--lime) 82% 94%,transparent 94%)}
+.lead{font-size:1.1rem;line-height:1.65;color:var(--muted);max-width:30rem;font-weight:500}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin:2.2rem 0 1.8rem}
+.checks{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:600}
+.checks span{display:flex;gap:.5rem;align-items:center}.checks svg{color:var(--ok)}
+.stage{position:relative;padding:2rem 1.5rem 3rem 3rem}
+.stage::before{content:"";position:absolute;left:1rem;top:4.5rem;bottom:3rem;width:60%;background:var(--lime);border-radius:2.2rem;transform:rotate(-4deg)}
+.quest{position:relative;background:var(--green);border-radius:2rem 2rem 2rem 3.2rem;padding:1.7rem;color:#fff;transform:rotate(2deg);box-shadow:0 30px 60px -20px rgb(19 41 27/45%)}
+.quest small{font-size:.6rem;letter-spacing:.18em;font-weight:700;color:#b8c9bb;text-transform:uppercase}
+.quest h3{font-size:1.45rem;letter-spacing:-.03em;margin-top:.3rem;margin-bottom:1.4rem}
+.quest .leaf{position:absolute;right:1.7rem;top:1.7rem;width:48px;height:48px;border-radius:14px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:22px}
+.qin{background:#f6f8f3;color:var(--ink);border-radius:1.6rem;padding:1.5rem;transform:rotate(-.5deg)}
+.qin .row{display:flex;justify-content:space-between;align-items:center;font-size:.65rem;color:var(--muted);font-weight:700}
+.qin p{font-weight:800;font-size:1.05rem;line-height:1.35;margin:1rem 0 1.1rem;letter-spacing:-.02em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.opt-m{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--line);border-radius:.9rem;padding:.8rem;font-size:.7rem;font-weight:700}
+.opt-m b{width:22px;height:22px;border-radius:7px;background:#eef1ea;display:grid;place-items:center;font-size:.6rem;color:var(--muted)}
+.opt-m.on{background:#eaf6d2;border-color:#a8cf70}.opt-m.on b{background:var(--green);color:var(--lime)}
+.bar{height:8px;border-radius:99px;background:#e3e8df;overflow:hidden;margin-top:1.1rem}.bar i{display:block;height:100%;background:#8dc63f;border-radius:99px;transition:width .5s}
+.float{position:absolute;background:#fff;border-radius:1rem;padding:.8rem 1rem;box-shadow:0 14px 30px -10px rgb(19 41 27/30%);display:flex;gap:.7rem;align-items:center;font-weight:800;font-size:.95rem;line-height:1.1;z-index:2}
+.float small{display:block;font-size:.55rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.float.a{top:.4rem;right:0;transform:rotate(6deg)}.float.a svg{color:#e2603f;font-size:20px}
+.float.b{bottom:.6rem;left:1.6rem;transform:rotate(-5deg)}
+.float.b i{width:36px;height:36px;border-radius:10px;background:var(--lime-s);color:var(--green);display:grid;place-items:center;font-size:17px}
+.sec{max-width:1260px;margin:auto;padding:4.5rem 1.5rem 1rem}
+.eyebrow{font-size:.7rem;letter-spacing:.2em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.sec h2{font-size:clamp(1.8rem,3.5vw,2.6rem);letter-spacing:-.04em;margin:.6rem 0 2rem;font-weight:800}
+.subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.sub{text-align:left;background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 0 var(--line)}
+.sub:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line)}
+.sub .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:1.6rem}
+.sub h3{font-size:1.15rem;letter-spacing:-.03em}.sub p{font-size:.82rem;color:var(--muted);margin:.4rem 0 1.2rem;line-height:1.5;font-weight:500}
+.sub .meta{font-size:.72rem;font-weight:700;color:var(--green-m);display:flex;justify-content:space-between}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;padding-bottom:5rem}
+.step{border-left:3px solid var(--lime);padding:.3rem 0 .3rem 1.2rem}.step h4{font-size:1.05rem;margin-bottom:.4rem}.step p{font-size:.88rem;color:var(--muted);line-height:1.6;font-weight:500}
+footer{border-top:1px solid var(--line);padding:2rem 1.5rem;text-align:center;font-size:.8rem;color:var(--muted);font-weight:600}
+
+/* app */
+.app{display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto 1fr;min-height:100vh}
+.app header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:.8rem 2rem;background:#fff;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:#e1ebd2;color:var(--green);display:grid;place-items:center;margin-left:.9rem}
+.side{border-right:1px solid var(--line);padding:1.25rem;display:flex;flex-direction:column;gap:.4rem;background:#fbfcf9}
+.side>button{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;border-radius:.9rem;font-size:.9rem;font-weight:600;color:var(--muted);text-align:left;transition:background .15s}
+.side>button:hover{background:#eef2e8}
+.side>button.on{background:var(--lime);color:var(--ink);font-weight:700}
+.side svg{font-size:18px}
+.daily{margin-top:auto;background:var(--green);color:#fff;border-radius:1.2rem;padding:1.2rem}
+.daily i{width:40px;height:40px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:18px;margin-bottom:1.4rem}
+.daily h4{font-size:1.05rem;letter-spacing:-.02em}.daily p{font-size:.75rem;color:#c7d4c9;margin:.3rem 0 .9rem;line-height:1.45}
+.daily .bar{background:#46604f;height:7px;margin:0}.daily .bar i{background:var(--lime)}
+.daily em{display:block;text-align:right;font-style:normal;font-size:.68rem;font-weight:800;color:var(--lime);margin-top:.5rem}
+main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.head h1{font-size:2.4rem;margin:.4rem 0 .5rem;letter-spacing:-.045em;line-height:1.05}
+.head .eyebrow{display:flex;align-items:center;gap:.5rem}
+.head p{color:var(--muted);font-size:.9rem;font-weight:500}
+.stats{display:flex;gap:.7rem}.stats .pill svg{font-size:17px}.stats .pill b{font-weight:800}.stats .pill span{color:var(--muted);font-weight:500}
+.panel{background:#fff;border:1px solid var(--line);border-radius:1.5rem}
+.prog{padding:1.2rem 1.5rem;margin:1.5rem 0 1.5rem}
+.prog .row{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700}
+.prog .bar{margin-top:.8rem;background:#e8ece4}
+.qcard .top2{padding:1.5rem 2rem;border-bottom:1px solid var(--line)}
+.qcard .top2>div{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:600;color:var(--muted)}
+.qcard .top2>div span{display:flex;gap:.4rem;align-items:center}
+.qcard h2{font-size:1.9rem;letter-spacing:-.04em;line-height:1.2;margin-top:1.1rem;max-width:36rem}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;padding:2rem}
+.ans{display:flex;align-items:center;gap:1rem;border:2px solid var(--line);border-radius:1.2rem;padding:1.15rem 1.2rem;font-size:1.05rem;font-weight:700;text-align:left;background:#fbfcf9;transition:border-color .15s,background .15s,transform .15s}
+.ans b{width:40px;height:40px;border-radius:12px;background:#e9ede5;display:grid;place-items:center;font-size:.85rem;color:var(--muted);flex:none}
+.ans:not(:disabled):hover{border-color:#b9c9b0;background:#fff;transform:translateY(-1px)}
+.ans.sel{border-color:var(--green);background:#eaf6d2}.ans.sel b{background:var(--green);color:var(--lime)}
+.ans.right{border-color:var(--ok);background:#e6f5e0}.ans.right b{background:var(--ok);color:#fff}
+.ans.wrong{border-color:var(--bad);background:#fbebe7;animation:shake .35s}.ans.wrong b{background:var(--bad);color:#fff}
+.ans:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{margin:-.8rem 2rem 1.3rem;padding:1rem 1.2rem;border-radius:1rem;font-size:.88rem;font-weight:600;line-height:1.5}
+.feedback.ok{background:#e6f5e0;color:#26612f}.feedback.no{background:#fbebe7;color:#8a2f22}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin:0 2rem;padding:1.5rem 0}
+.link{display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:700;color:var(--muted)}.link:hover{color:var(--ink)}
+.notes{margin:0 2rem 1.5rem;padding:1rem 1.2rem;background:#f6f8f3;border-radius:1rem;font-size:.85rem;line-height:1.6;color:var(--muted);font-weight:500}
+.result{text-align:center;padding:3.5rem 2rem}
+.result .big{width:84px;height:84px;margin:0 auto 1.5rem;border-radius:26px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:40px;box-shadow:0 5px 0 #9ad24a}
+.result h2{font-size:2rem;letter-spacing:-.04em}.result p{color:var(--muted);margin:.7rem 0 2rem;font-weight:500}
+.result .cta{justify-content:center;margin:0}
+.list{padding:.5rem 1.5rem}
+.li{display:flex;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-weight:700;font-size:.95rem}
+.li:last-child{border:0}.li .rk{width:32px;color:var(--muted);font-size:.85rem}
+.li .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
+.li .xp{margin-left:auto;color:var(--green-m)}.li.me{background:var(--lime-s);margin:0 -1.5rem;padding:1rem 1.5rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat{padding:1.3rem}.stat small{font-size:.7rem;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.stat b{display:block;font-size:1.9rem;letter-spacing:-.04em;margin-top:.4rem}
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--green);color:var(--lime);padding:.8rem 1.3rem;border-radius:999px;font-weight:800;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s;z-index:50;box-shadow:0 10px 30px rgb(19 41 27/30%)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:960px){
+  .hero .in{grid-template-columns:1fr;padding-top:3rem}.top nav{display:none}
+  .stage{max-width:560px;margin:auto;width:100%}
+}
+@media(max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:.7rem}
+  .side>button{white-space:nowrap}.daily{display:none}
+  main{padding:1.5rem 1rem 3rem}.app header{padding:.8rem 1rem}
+  .answers{grid-template-columns:1fr;padding:1.2rem}.qcard h2{font-size:1.4rem}
+  .qcard .top2{padding:1.2rem}.foot,.feedback,.notes{margin-left:1.2rem;margin-right:1.2rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-3 2-5 5-5 8-1-1-2-2-2-4-2 2-3 4-3 6a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol>
+</defs></svg>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="top"><div class="in">
+    <div class="logo"><i><svg><use href="#bolt"/></svg></i>Study Game</div>
+    <nav><a href="#subjects">Subjects</a><a href="#" data-go="progress">My progress</a><a href="#how">How it works</a></nav>
+    <div class="r"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">7 day streak</span></div><button class="btn sm" data-start="bio">Play now</button></div>
+  </div></div>
+
+  <section class="hero"><div class="in">
+    <div>
+      <span class="badge"><svg width="14" height="14"><use href="#spark"/></svg>Learn. Play. Level up.</span>
+      <h1>Make studying<br />your <span>favorite game.</span></h1>
+      <p class="lead">Quick challenges, real progress, and rewards that keep you moving. Pick a subject and start your next winning streak.</p>
+      <div class="cta">
+        <button class="btn" data-start="bio">Start today’s challenge <svg><use href="#arrow"/></svg></button>
+        <a class="btn ghost" href="#subjects" style="text-decoration:none">Explore subjects</a>
+      </div>
+      <div class="checks"><span><svg><use href="#check"/></svg>5-minute rounds</span><span><svg><use href="#check"/></svg>Track every win</span><span><svg><use href="#check"/></svg>Learn at your pace</span></div>
+    </div>
+    <div class="stage">
+      <div class="float a"><svg width="20" height="20"><use href="#flame"/></svg><div>7 days<small>Best streak</small></div></div>
+      <div class="quest">
+        <small>Today’s quest</small><h3>Biology fundamentals</h3>
+        <div class="leaf"><svg><use href="#leaf"/></svg></div>
+        <div class="qin">
+          <div class="row"><span class="tag">Biology</span><span>1 of 5</span></div>
+          <p>Which organelle is known as the powerhouse of the cell?</p>
+          <div class="opts">
+            <div class="opt-m"><b>A</b>Nucleus</div><div class="opt-m on"><b>B</b>Mitochondria</div>
+            <div class="opt-m"><b>C</b>Ribosome</div><div class="opt-m"><b>D</b>Golgi body</div>
+          </div>
+          <div class="bar"><i style="width:20%"></i></div>
+        </div>
+      </div>
+      <div class="float b"><i><svg><use href="#trophy"/></svg></i><div>+40 XP<small>Quest reward</small></div></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="subjects">
+    <div class="eyebrow">Choose your path</div><h2>Pick a subject and start a round</h2>
+    <div class="subjects" id="subjectGrid"></div>
+  </section>
+  <section class="sec" id="how">
+    <div class="eyebrow">How it works</div><h2>Short rounds, steady progress</h2>
+    <div class="how">
+      <div class="step"><h4>Answer 5 questions</h4><p>Each round takes about five minutes. Pick the right answer and check it right away.</p></div>
+      <div class="step"><h4>Earn XP, protect your lives</h4><p>Correct answers earn XP. Wrong answers cost a life, so read carefully.</p></div>
+      <div class="step"><h4>Keep your streak going</h4><p>Hit your daily XP goal to extend your streak and climb the leaderboard.</p></div>
+    </div>
+  </section>
+  <footer>Study Game · Learn a little every day.</footer>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <header>
+    <div class="logo" style="cursor:pointer" id="homeLogo"><i><svg><use href="#bolt"/></svg></i>Study Game</div>
+    <div style="display:flex;align-items:center"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">7 day streak</span></div><div class="avatar"><svg width="18" height="18"><use href="#user"/></svg></div></div>
+  </header>
+  <aside class="side">
+    <button data-view="learn" class="on"><svg><use href="#home"/></svg>Learn</button>
+    <button data-view="practice"><svg><use href="#target"/></svg>Practice</button>
+    <button data-view="leaderboard"><svg><use href="#trophy"/></svg>Leaderboard</button>
+    <button data-view="profile"><svg><use href="#user"/></svg>Profile</button>
+    <div class="daily"><i><svg><use href="#spark"/></svg></i><h4>Daily challenge</h4><p>Earn 100 XP today to keep your momentum.</p><div class="bar"><i id="dailyBar"></i></div><em id="dailyTxt"></em></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SUBJECTS = {
+  bio:{name:"Biology fundamentals",field:"Natural sciences",tag:"Biology",sub:"Master the building blocks of life, one question at a time.",icon:"leaf",color:"#e9f7c0",
+    notes:"Cells are the basic unit of life. Organelles such as mitochondria, ribosomes and the nucleus each do a specific job.",
+    q:[
+    ["Which organelle is known as the powerhouse of the cell?",["Nucleus","Mitochondria","Ribosome","Golgi apparatus"],1,"Mitochondria produce most of the cell’s ATP, its usable energy."],
+    ["What molecule carries genetic information?",["DNA","Glucose","ATP","Lipid"],0,"DNA stores the instructions cells use to build proteins."],
+    ["Which process do plants use to make food from light?",["Respiration","Digestion","Photosynthesis","Fermentation"],2,"Photosynthesis turns light, water and CO₂ into glucose and oxygen."],
+    ["Which blood cells carry oxygen?",["White blood cells","Platelets","Plasma","Red blood cells"],3,"Red blood cells contain hemoglobin, which binds oxygen."],
+    ["What do ribosomes make?",["Proteins","Starch","Fats","Water"],0,"Ribosomes read RNA and assemble amino acids into proteins."]]},
+  chem:{name:"Chemistry basics",field:"Natural sciences",tag:"Chemistry",sub:"Atoms, elements and the reactions that connect them.",icon:"flask",color:"#dff0fb",
+    notes:"Elements are arranged on the periodic table by atomic number. Atoms bond to form compounds.",
+    q:[
+    ["What is the chemical symbol for water?",["O₂","H₂O","CO₂","HO"],1,"Each water molecule has two hydrogen atoms and one oxygen atom."],
+    ["Which particle has a negative charge?",["Proton","Neutron","Electron","Nucleus"],2,"Electrons orbit the nucleus and carry a negative charge."],
+    ["What is the pH of a neutral solution?",["0","7","10","14"],1,"pH 7 is neutral. Lower is acidic, higher is basic."],
+    ["Which gas do humans breathe out?",["Oxygen","Hydrogen","Helium","Carbon dioxide"],3,"CO₂ is a waste product of cellular respiration."],
+    ["What is the symbol for gold?",["Au","Ag","Gd","Go"],0,"Au comes from the Latin word aurum."]]},
+  math:{name:"Math essentials",field:"Mathematics",tag:"Math",sub:"Sharpen your number sense with quick puzzles.",icon:"calc",color:"#fdeccd",
+    notes:"Remember the order of operations: parentheses, exponents, multiplication and division, then addition and subtraction.",
+    q:[
+    ["What is 12 × 8?",["86","96","108","92"],1,"12 × 8 = 96."],
+    ["What is the square root of 144?",["10","11","12","14"],2,"12 × 12 = 144."],
+    ["Solve: 3x + 5 = 20. What is x?",["3","4","6","5"],3,"Subtract 5 to get 3x = 15, then divide by 3."],
+    ["How many degrees are in a triangle?",["180","90","270","360"],0,"The interior angles of any triangle add up to 180°."],
+    ["What is 25% of 80?",["15","25","20","30"],2,"80 ÷ 4 = 20."]]},
+  geo:{name:"World geography",field:"Social studies",tag:"Geography",sub:"Countries, capitals and landmarks around the globe.",icon:"globe",color:"#f6e3f2",
+    notes:"Seven continents, five oceans. Capital cities are where national governments sit.",
+    q:[
+    ["What is the capital of Japan?",["Osaka","Kyoto","Tokyo","Nagoya"],2,"Tokyo has been Japan’s capital since 1868."],
+    ["Which is the largest ocean?",["Pacific","Atlantic","Indian","Arctic"],0,"The Pacific covers about a third of Earth’s surface."],
+    ["Which continent is the Sahara Desert in?",["Asia","Australia","South America","Africa"],3,"The Sahara spans much of northern Africa."],
+    ["Which country has the most people?",["USA","India","Brazil","Indonesia"],1,"India is now the most populous country."],
+    ["What is the longest river in South America?",["Amazon","Orinoco","Paraná","Magdalena"],0,"The Amazon is the longest and carries the most water."]]},
+  lit:{name:"English essentials",field:"Language arts",tag:"English",sub:"Grammar, vocabulary and the stories behind them.",icon:"pen",color:"#e4e8fb",
+    notes:"A noun names something, a verb shows action, and an adjective describes a noun.",
+    q:[
+    ["Which word is a verb?",["Quickly","Run","Blue","Happiness"],1,"“Run” describes an action."],
+    ["What is a synonym for “happy”?",["Joyful","Angry","Tired","Quiet"],0,"Joyful means about the same as happy."],
+    ["Who wrote “Romeo and Juliet”?",["Dickens","Austen","Twain","Shakespeare"],3,"Shakespeare wrote it in the 1590s."],
+    ["Which sentence is punctuated correctly?",["Its raining.","It’s raining.","Its’ raining.","Its raining"],1,"“It’s” is short for “it is”."],
+    ["What is the plural of “child”?",["Childs","Childes","Children","Childrens"],2,"“Children” is an irregular plural."]]}
+};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ic=(n,s)=>`<svg${s?` width="${s}" height="${s}"`:''}><use href="#${n}"/></svg>`;
+const S={xp:760,dailyXP:68,streak:7,lives:3,view:"learn",key:"bio",i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,rounds:0};
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
+
+// landing subjects
+$("#subjectGrid").innerHTML=Object.entries(SUBJECTS).map(([k,s])=>`
+<button class="sub" data-start="${k}"><div class="ic" style="background:${s.color}">${ic(s.icon,22)}</div>
+<h3>${s.name}</h3><p>${s.sub}</p><div class="meta"><span>${s.q.length} questions</span><span>+${s.q.length*8} XP</span></div></button>`).join("");
+
+function showApp(view){$("#landing").classList.add("hidden");$("#app").classList.remove("hidden");window.scrollTo(0,0);setView(view||"learn")}
+function showLanding(){$("#app").classList.add("hidden");$("#landing").classList.remove("hidden");window.scrollTo(0,0)}
+function start(k){Object.assign(S,{key:k,i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,lives:3});showApp("learn")}
+
+document.addEventListener("click",e=>{
+  const st=e.target.closest("[data-start]");if(st){start(st.dataset.start);return}
+  const go=e.target.closest("[data-go]");if(go){e.preventDefault();showApp("profile")}
+});
+$("#homeLogo").onclick=showLanding;
+$$(".side>button").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+function setView(v){S.view=v;$$(".side>button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));render()}
+function pill(){return `<div class="stats"><div class="pill">${ic("heart",17)}<b>${S.lives}</b><span>lives</span></div><div class="pill" style="">${ic("bolt",17)}<b>${S.xp}</b><span>XP</span></div></div>`}
+function daily(){const p=Math.min(100,S.dailyXP);$("#dailyBar").style.width=p+"%";$("#dailyTxt").textContent=`${Math.min(S.dailyXP,100)} / 100 XP`;$$(".streakTxt").forEach(e=>e.textContent=`${S.streak} day streak`)}
+
+function render(){daily();({learn:learn,practice:practice,leaderboard:board,profile:profile})[S.view]()}
+
+function learn(){
+  const s=SUBJECTS[S.key],q=s.q[S.i],total=s.q.length;
+  const pct=Math.round((S.done?total:S.i+(S.checked?1:0))/total*100);
+  let body;
+  if(S.lives<=0){
+    body=`<div class="panel result"><div class="big" style="background:#fbebe7;color:var(--bad);box-shadow:0 5px 0 #efc3ba">${ic("heart",40)}</div><h2>Out of lives</h2><p>You answered ${S.correct} of ${total} correctly. Review the notes and try again.</p><div class="cta"><button class="btn" id="retry">Try again</button><button class="btn ghost" id="toSubjects">Choose another subject</button></div></div>`;
+  } else if(S.done){
+    body=`<div class="panel result"><div class="big">${ic("trophy",40)}</div><h2>Round complete</h2><p>${S.correct} of ${total} correct. You earned ${S.correct*8+(S.correct===total?10:0)} XP this round.</p><div class="cta"><button class="btn" id="retry">Play again</button><button class="btn ghost" id="toSubjects">Choose another subject</button></div></div>`;
+  } else {
+    const ans=q[1].map((t,n)=>{
+      let c="ans";if(S.checked){if(n===q[2])c+=" right";else if(n===S.sel)c+=" wrong"}else if(n===S.sel)c+=" sel";
+      return `<button class="${c}" data-n="${n}" ${S.checked?"disabled":""}><b>${"ABCD"[n]}</b>${t}</button>`}).join("");
+    const ok=S.sel===q[2];
+    body=`<div class="panel qcard">
+      <div class="top2"><div><span class="tag">${s.tag}</span><span>${ic("clock",15)}Question ${S.i+1} of ${total}</span></div><h2>${q[0]}</h2></div>
+      <div class="answers">${ans}</div>
+      ${S.checked?`<div class="feedback ${ok?"ok":"no"}">${ok?"Correct! +8 XP. ":"Not quite. "}${q[3]}</div>`:""}
+      ${S.notes?`<div class="notes">${s.notes}</div>`:""}
+      <div class="foot"><button class="link" id="notesBtn">${ic("book",16)}${S.notes?"Hide":"Review"} lesson notes</button>
+      <button class="btn" id="mainBtn" ${S.sel===null?"disabled":""}>${S.checked?(S.i+1===total?"Finish round":"Next question"):"Check answer"} ${ic("arrow",16)}</button></div></div>`;
+  }
+  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic(s.icon,14)}${s.field}</div><h1>${s.name}</h1><p>${s.sub}</p></div>${pill()}</div>
+  <div class="panel prog"><div class="row"><span>Lesson progress</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>${body}`;
+  $$(".ans").forEach(b=>b.onclick=()=>{S.sel=+b.dataset.n;learn()});
+  const nb=$("#notesBtn");if(nb)nb.onclick=()=>{S.notes=!S.notes;learn()};
+  const mb=$("#mainBtn");if(mb)mb.onclick=()=>{
+    if(!S.checked){
+      S.checked=true;S.answered++;
+      if(S.sel===q[2]){S.correct++;S.xp+=8;S.dailyXP+=8;toast("+8 XP")}else{S.lives--}
+      learn();daily();
+    } else if(S.i+1===total){
+      S.done=true;S.rounds++;if(S.correct===total){S.xp+=10;S.dailyXP+=10;toast("Perfect round! +10 XP")}
+      if(S.dailyXP>=100&&!S.bonus){S.bonus=1;S.streak++;toast("Daily goal reached. Streak extended!")}
+      render();
+    } else {S.i++;S.sel=null;S.checked=false;S.notes=false;learn()}
+    if(S.lives<=0&&S.checked)setTimeout(()=>{if(S.lives<=0)learn()},900);
+  };
+  const r=$("#retry");if(r)r.onclick=()=>start(S.key);
+  const t=$("#toSubjects");if(t)t.onclick=()=>setView("practice");
+}
+
+function practice(){
+  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("target",14)}Practice</div><h1>Pick a subject</h1><p>Start a fresh 5-question round.</p></div>${pill()}</div>
+  <div class="subjects" style="margin-top:1.8rem">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="sub" data-start="${k}"><div class="ic" style="background:${s.color}">${ic(s.icon,22)}</div><h3>${s.name}</h3><p>${s.sub}</p><div class="meta"><span>${s.q.length} questions</span><span>+${s.q.length*8} XP</span></div></button>`).join("")}</div>`;
+}
+function board(){
+  const rows=[["Maya R.",1240,"#d98b6f"],["Jordan K.",1105,"#6f9bd9"],["Sam T.",910,"#a07fc0"],["You",S.xp,"#294533"],["Lena P.",702,"#d9a96f"],["Ravi S.",655,"#6fc0a0"]].sort((a,b)=>b[1]-a[1]);
+  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("trophy",14)}Leaderboard</div><h1>This week’s top learners</h1><p>Earn XP to climb the ranks.</p></div>${pill()}</div>
+  <div class="panel list" style="margin-top:1.8rem">${rows.map((r,i)=>`<div class="li ${r[0]==="You"?"me":""}"><span class="rk">#${i+1}</span><span class="av" style="background:${r[2]}">${r[0][0]}</span>${r[0]}<span class="xp">${r[1]} XP</span></div>`).join("")}</div>`;
+}
+function profile(){
+  const acc=S.answered?Math.round(S.correct/S.answered*100)+"%":"–";
+  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("user",14)}Profile</div><h1>My progress</h1><p>Your stats this session.</p></div>${pill()}</div>
+  <div class="grid3" style="margin-top:1.8rem">
+   <div class="panel stat"><small>Total XP</small><b>${S.xp}</b></div><div class="panel stat"><small>Day streak</small><b>${S.streak}</b></div>
+   <div class="panel stat"><small>Rounds played</small><b>${S.rounds}</b></div><div class="panel stat"><small>Accuracy</small><b>${acc}</b></div></div>
+  <div class="panel prog" style="margin:0"><div class="row"><span>Daily challenge</span><span>${Math.min(S.dailyXP,100)} / 100 XP</span></div><div class="bar"><i style="width:${Math.min(100,S.dailyXP)}%"></i></div></div>`;
+}
+</script>
+</body>
+</html>
