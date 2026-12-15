@@ -187,4 +187,43 @@
     new MutationObserver(mount).observe(ov, { childList: true });
     mount();
   }
+  // 6) Light / dark switch: the new theme grows as a circle out of the button you clicked (as in SmartBoard).
+  var ck = { el: null, t: 0 };
+  document.addEventListener('click', function (e) { ck = { el: e.target.closest && e.target.closest('button'), t: Date.now() }; }, true);
+  function syncIcons() {   // header toggles show the mode you would switch TO
+    var dark = H.dataset.theme === 'dark';
+    $$('.tt use').forEach(function (u) { u.setAttribute('href', dark ? '#sun' : '#moon'); });
+  }
+  function reveal(el, change) {
+    if (!document.startViewTransition) {   // fallback: soft colour fade
+      H.classList.add('sg-tx'); change(); setTimeout(function () { H.classList.remove('sg-tx'); }, 450); return;
+    }
+    var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    document.startViewTransition(change).ready.then(function () {
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      H.animate({ clipPath: ['circle(0 at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+        { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' });
+    }).catch(function () {});
+  }
+  if (typeof setTheme === 'function') {
+    var baseSet = setTheme;
+    setTheme = function (k) {
+      var t = k === 'system' ? (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light') : k;
+      if (t === H.dataset.theme) { baseSet(k); syncIcons(); return; }
+      var el = Date.now() - ck.t < 500 ? ck.el : null;
+      reveal(el, function () {
+        baseSet(k); syncIcons();
+        $$('.tt svg').forEach(function (s) { if (s.animate) s.animate({ transform: ['rotate(-90deg) scale(.6)', 'none'] }, { duration: 500, easing: 'cubic-bezier(.34,1.56,.64,1)' }); });
+      });
+    };
+  }
+  syncIcons();
+
+  // soft light that follows the mouse on the stat cards
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.stat'); if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px');
+  });
 })();

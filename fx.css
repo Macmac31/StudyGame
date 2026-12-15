@@ -109,6 +109,30 @@ html.fxgo .float.b{animation:sgFloat 4.2s ease-in-out 2.2s infinite}
 .auth .ah img{animation:sgPop .75s cubic-bezier(.34,1.56,.64,1) backwards}
 .auth .af{animation:sgUp .6s var(--sg-ease) .1s backwards}
 
+/* ===== light / dark switch (from SmartBoard theme.js + theme.css) ===== */
+/* the new theme grows as a circle from the clicked button; fx.js animates ::view-transition-new(root) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* browsers without View Transitions get a soft colour fade instead */
+html.sg-tx *,html.sg-tx *::before,html.sg-tx *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease!important}
+/* sun / moon icons turn when their mode becomes active */
+.modecard button svg{transition:transform .6s}
+[data-theme=light] .modecard [data-mode=light] svg{transform:rotate(180deg)}
+[data-theme=dark] .modecard [data-mode=dark] svg{transform:rotate(-25deg) scale(1.15)}
+/* sliding pill behind the active mode (spring easing) */
+@media(min-width:901px){
+  .modecard{position:relative}
+  .modecard::before{content:"";position:absolute;top:10px;left:calc(12px + (100% - 24px)*.25 - 22px);width:44px;height:44px;border-radius:999px;background:var(--ink);transition:left .45s cubic-bezier(.34,1.56,.64,1),top .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+  [data-theme=dark] .modecard::before{left:calc(12px + (100% - 24px)*.75 - 22px);background:var(--green)}
+  .modecard button{position:relative}
+  [data-theme=light] .modecard [data-mode=light],[data-theme=dark] .modecard [data-mode=dark]{background:transparent;color:#fff}
+  .side-min .modecard::before{left:calc(50% - 22px);top:8px}
+  [data-theme=dark] .side-min .modecard::before{left:calc(50% - 22px);top:52px}
+}
+/* soft light that follows the mouse on the stat cards */
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--green) 16%,transparent),transparent 70%)}
+.stat:hover::after{opacity:1}
+
 @media(prefers-reduced-motion:reduce){
   #splash img,#splash small,html.fxgo .float{animation:none!important}
   .rv{opacity:1;transform:none}
