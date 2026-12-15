@@ -40,7 +40,7 @@ profile=function(){const acc=S.answered?Math.round(S.correct/S.answered*100)+"%"
     <div class="row"><button class="btn danger sm" id="reset">Reset progress</button></div></div></div></div>`;
   markSettings();
   $$("[data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));$$("[data-ac]").forEach(b=>b.onclick=()=>accent(b.dataset.ac));
-  $("#inst").onclick=()=>installer?installer.prompt():toast(ios?"Tap Share, then Add to Home Screen":"Use your browser menu: Add to Home screen");
+  $("#inst").onclick=()=>sgInstall();
   $("#prof").onsubmit=e=>{e.preventDefault();P.n=e.target.elements.n.value.trim()||P.n;save();avatar();toast("Name saved");profile()};
   $("#pf").onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=200;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,200,200);P.img=c.toDataURL("image/jpeg",.85);save();avatar();profile()};img.src=URL.createObjectURL(file)};
   const rm=$("#rmpic");if(rm)rm.onclick=()=>{delete P.img;save();avatar();profile()};
@@ -58,7 +58,6 @@ $("#mtheme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark
 $("#newRound").onclick=()=>setView("practice");
 $("#collapse").onclick=()=>{const m=$("#app").classList.toggle("side-min");localStorage.setItem("sg_min",m?"1":"")};
 if(localStorage.getItem("sg_min"))$("#app").classList.add("side-min");
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
 if(localStorage.getItem("sg_accent"))accent(localStorage.getItem("sg_accent"));
 load();
 const sp=$("#splash"),end=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),800)};sp.onclick=end;setTimeout(end,2600);
