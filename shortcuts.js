@@ -1,5 +1,5 @@
 /* Keyboard shortcut blocker + optional Focus mode.
-   Blocks Ctrl/Cmd/Alt combos (Ctrl+I, Ctrl+U, Ctrl+S, Ctrl+Shift+I, Alt+Left...), F1-F12 and the context-menu key.
+   Blocks right-click, Ctrl/Cmd/Alt combos (Ctrl+I, Ctrl+U, Ctrl+S, Ctrl+Shift+I, Alt+Left...), F1-F12 and the context-menu key.
    Normal typing, Tab, Enter, Space, arrows and Esc keep working. Copy/paste/undo still work inside text fields.
    Browsers do NOT let any web page block Ctrl+W, Ctrl+T, Ctrl+N, Ctrl+Tab, Alt+F4 or the Windows key; for those we
    ask for confirmation while a round is running, and Focus mode asks the browser to capture them where supported. */
@@ -43,6 +43,15 @@
     }
   }
   addEventListener("keydown", onKey, true);
+
+  // Right-click / long-press menu (which holds "Inspect" and "View source"). Left open inside text fields so Paste still works.
+  addEventListener("contextmenu", function (e) {
+    if (!enabled() || editable(e.target)) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var now = Date.now();
+    if (now - lastHint > 4000) { lastHint = now; say("Right-click is turned off"); }
+  }, true);
 
   // Ctrl+W / Alt+F4 / refresh can't be blocked, so confirm before leaving in the middle of a round.
   addEventListener("beforeunload", function (e) {

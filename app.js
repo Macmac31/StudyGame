@@ -36,7 +36,7 @@ profile=function(){const acc=S.answered?Math.round(S.correct/S.answered*100)+"%"
     <div class="swatches">${["#7b2ff2","#9c4a1f","#315f53","#3b5bdb","#1f7a8c","#4b4b5a"].map(c=>`<button class="sw" data-ac="${c}" style="--c:${c}" aria-label="Accent ${c}"></button>`).join("")}</div>
     <div class="row"><button class="btn ghost sm" id="inst">Install app</button></div>
     ${ios?'<p class="mut" style="margin-top:.6rem">On iPhone: tap Share, then Add to Home Screen.</p>':""}</div>
-  <div class="card"><h3>Keyboard</h3><p class="mut">Blocks shortcuts such as Ctrl+I, Ctrl+U, Ctrl+S, F12 and Alt+arrows while you study. Typing, Tab and Enter still work.</p>
+  <div class="card"><h3>Keyboard and mouse</h3><p class="mut">Blocks right-click and shortcuts such as Ctrl+I, Ctrl+U, Ctrl+S, F12 and Alt+arrows while you study. Typing, Tab and Enter still work, and right-click still works in text boxes so you can paste.</p>
     <div class="row"><button class="btn ghost sm" id="shortTog" role="switch" aria-checked="true">${typeof sgShortLabel==="function"?sgShortLabel():"Shortcut blocking: On"}</button><button class="btn ghost sm" id="focusBtn">Focus mode</button></div>
     <p class="mut" style="margin-top:.6rem">Browsers never let a website block Ctrl+W, Ctrl+T, Ctrl+N or Alt+F4, so you'll get a confirmation if you try to leave mid-round. Focus mode (Chrome/Edge) goes fullscreen and asks the browser to capture those keys too.</p></div>
   <div class="card"><h3>Progress</h3><p class="mut">XP, streak and rounds are saved on this device only.</p>
