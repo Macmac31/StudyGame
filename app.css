@@ -171,3 +171,49 @@ main{max-width:1180px;padding:2rem 2.5rem 3rem}
 }
 @media(max-width:480px){.prop div{display:none}}
 @media(max-width:800px){.auth{grid-template-columns:1fr}.ah img{width:130px;height:130px}.ah h2{display:none}.top .pill{display:none}}
+
+/* ===== mobile / phone fixes ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,a,.sub,.nv,.ans,.chip,.tile,.sw{touch-action:manipulation}
+.app{min-height:100vh;min-height:100dvh}
+img,svg{max-width:100%}
+@media(max-width:900px){
+  /* floating bottom nav and toast stay clear of the iPhone home bar and rounded corners */
+  .side{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
+  .toast{bottom:calc(6.5rem + env(safe-area-inset-bottom));max-width:calc(100vw - 2rem);text-align:center}
+  main{padding-bottom:calc(7rem + env(safe-area-inset-bottom))}
+  .app header{margin-left:max(8px,env(safe-area-inset-left));margin-right:max(8px,env(safe-area-inset-right))}
+  .nv{min-height:48px}
+  .tt,.chip,.btn.pb{min-width:44px;min-height:44px}
+  .f input:not([type=checkbox]){font-size:16px}
+}
+@media(max-width:640px){
+  .top .in{padding:.6rem 1rem;padding-left:max(1rem,env(safe-area-inset-left));padding-right:max(1rem,env(safe-area-inset-right))}
+  .logo{font-size:1.05rem}.logo img{width:38px;height:38px}
+  .top .r{gap:.5rem}.top .r .pill{display:none}
+  .hero .in{padding:2rem 1.1rem 3rem;gap:2rem}
+  h1{font-size:clamp(2.3rem,11.5vw,3.2rem)}
+  .lead{font-size:1rem}
+  .cta .btn{flex:1 1 100%}
+  .checks{gap:.8rem 1.1rem}
+  .stage{padding:1.6rem .4rem 2.6rem 1rem}
+  .quest{padding:1.2rem}
+  .float.a{right:.2rem}.float.b{left:.2rem}
+  .sec{padding:3rem 1.1rem .5rem}
+  .head h1{font-size:1.8rem}
+  .stats{flex-wrap:wrap}
+  .qcard .top2{padding:1.1rem}.qcard h2{font-size:1.25rem}
+  .answers{padding:1rem;gap:.7rem}
+  .ans{padding:.9rem 1rem;font-size:1rem;min-height:56px}
+  .ans b{width:34px;height:34px}
+  .foot{flex-wrap:wrap;gap:.8rem}.foot .btn{flex:1 1 100%}
+  .result{padding:2.2rem 1.1rem}.result h2{font-size:1.6rem}
+  .banner{flex-direction:column;text-align:center}
+  .themes{gap:.5rem}
+  .card{padding:1.1rem}
+}
+@media(max-width:380px){
+  .top .r .btn{padding:.5rem .9rem}
+  .opts{grid-template-columns:1fr}
+}

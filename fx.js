@@ -139,54 +139,6 @@
     showApp = function () { prev = null; return openApp.apply(this, arguments); };
   }
 
-  // 5) Login screen: drifting network background that pulls toward the cursor and ripples on click.
-  var ov = document.getElementById('ov');
-  if (ov) {
-    var c = document.createElement('canvas'), g = c.getContext('2d'), W, Ht, dots = [], waves = [], m = { x: -999, y: -999 }, run = false, acc = '#315f53';
-    c.setAttribute('aria-hidden', 'true');
-    c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41;display:none';
-    document.body.appendChild(c);
-    var size = function () {
-      var d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; Ht = innerHeight;
-      c.width = W * d; c.height = Ht * d; g.setTransform(d, 0, 0, d, 0, 0);
-      dots = [];
-      for (var i = 0, n = Math.min(110, Math.round(W * Ht / 13000)); i < n; i++)
-        dots.push({ x: Math.random() * W, y: Math.random() * Ht, vx: Math.random() * .5 - .25, vy: Math.random() * .5 - .25, px: 0, py: 0 });
-    };
-    var frame = function () {
-      var auth = ov.querySelector('.auth');
-      if (!auth) { run = false; c.style.display = 'none'; return; }
-      requestAnimationFrame(frame);
-      g.clearRect(0, 0, W, Ht);
-      var left = auth.querySelector('.ah').getBoundingClientRect(), dark = H.dataset.theme === 'dark';
-      var col = function (p) { return dark || (p.x < left.right && p.y < left.bottom) ? '#cfeee2' : acc; };
-      var line = function (p, q, o) { g.globalAlpha = o; g.strokeStyle = col(p); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); };
-      dots.forEach(function (p, i) {
-        var dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy) || 1;
-        if (d < 120) { p.px += dx / d * (120 - d) / 200; p.py += dy / d * (120 - d) / 200; }
-        waves.forEach(function (w) { var x = p.x - w.x, y = p.y - w.y, r = Math.hypot(x, y) || 1; if (Math.abs(r - w.r) < 20) { p.px += x / r * .9; p.py += y / r * .9; } });
-        p.x = (p.x + p.vx + p.px + W) % W; p.y = (p.y + p.vy + p.py + Ht) % Ht; p.px *= .92; p.py *= .92;
-        g.lineWidth = 1;
-        for (var j = i + 1; j < dots.length; j++) { var l = Math.hypot(p.x - dots[j].x, p.y - dots[j].y); if (l < 110) line(p, dots[j], (1 - l / 110) * .35); }
-        if (d < 190) line(p, m, (1 - d / 190) * .8);
-        g.globalAlpha = .7; g.strokeStyle = g.fillStyle = col(p); g.beginPath(); g.arc(p.x, p.y, d < 190 ? 3 : 1.8, 0, 7); g.fill();
-      });
-      waves = waves.filter(function (w) { w.r += 7; g.globalAlpha = Math.max(0, 1 - w.r / 320); g.strokeStyle = col(w); g.beginPath(); g.arc(w.x, w.y, w.r, 0, 7); g.stroke(); return w.r < 320; });
-      var af = auth.querySelector('.af');   // keep the form area clean
-      if (af) { var r = af.getBoundingClientRect(); g.clearRect(r.left, r.top, r.width, r.height); }
-    };
-    var mount = function () {
-      if (run || !ov.querySelector('.auth')) return;
-      acc = getComputedStyle(H).getPropertyValue('--green').trim() || acc;
-      c.style.display = ''; size(); run = true; requestAnimationFrame(frame);
-    };
-    addEventListener('resize', function () { if (run) size(); });
-    addEventListener('pointermove', function (e) { m.x = e.clientX; m.y = e.clientY; });
-    addEventListener('pointerdown', function (e) { if (run && !e.target.closest('.af,button,a,input,label')) waves.push({ x: e.clientX, y: e.clientY, r: 0 }); });
-    H.addEventListener('pointerleave', function () { m.x = m.y = -999; });
-    new MutationObserver(mount).observe(ov, { childList: true });
-    mount();
-  }
   // 6) Light / dark switch: the new theme grows as a circle out of the button you clicked (as in SmartBoard).
   var ck = { el: null, t: 0 };
   document.addEventListener('click', function (e) { ck = { el: e.target.closest && e.target.closest('button'), t: Date.now() }; }, true);
