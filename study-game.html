@@ -136,8 +136,9 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#315f53"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="app.css">
-<script>try{var t=localStorage.getItem('sg_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script></head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#315f53"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="fx.css">
+<script>try{var t=localStorage.getItem('sg_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+<script>(function(){var H=document.documentElement;try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches)H.classList.add('fx');if(sessionStorage.getItem('sg_splash'))H.classList.add('nosplash')}catch(e){}setTimeout(function(){if(!window.__fx)H.classList.remove('fx')},3500)})()</script></head>
 <body>
 <div id="splash"><img src="icon-512.png" alt="Study Game"><p>Learn. Play. Level up.</p><small>Tap to continue</small></div>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -408,5 +409,6 @@ function profile(){
 <div id="ov"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="app.js"></script>
+<script src="fx.js"></script>
 </body>
 </html>

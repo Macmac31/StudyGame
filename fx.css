@@ -1,0 +1,115 @@
+/* Study Game motion, ported from the SmartBoard system (home.css, portal.css, splash.js, fx.js, loginfx.js).
+   Load AFTER app.css. Hidden start states only exist under html.fx / .rv, which are added by script only
+   when the visitor allows motion, so nothing is ever left invisible. */
+:root{--sg-ease:cubic-bezier(.2,.7,.2,1);--sg-gold:217,182,106}
+
+/* ===== keyframes (same names/curves as SmartBoard, prefixed sg) ===== */
+@keyframes sgPop{from{opacity:0;transform:scale(.6);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes sgPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px rgba(var(--sg-gold),.3))}50%{transform:scale(1.04);filter:drop-shadow(0 0 55px rgba(var(--sg-gold),.55))}}
+@keyframes sgGlow{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
+@keyframes sgLine{to{width:min(240px,60vw)}}
+@keyframes sgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sgFade{from{opacity:0}to{opacity:1}}
+@keyframes sgBob{50%{translate:0 6px}}
+@keyframes sgUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sgScale{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes sgFloat{50%{translate:0 -7px}}
+@keyframes sgMenu{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sgRight{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@keyframes sgRing{0%{box-shadow:0 0 0 0 rgba(63,138,79,.45)}100%{box-shadow:0 0 0 16px rgba(63,138,79,0)}}
+@keyframes sgTap{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:none}}
+@keyframes sgBump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes sgRipple{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.1)}}
+@keyframes sgFlipIn{from{opacity:.3;transform:perspective(900px) rotateX(-80deg)}to{opacity:1;transform:perspective(900px) rotateX(0)}}
+@keyframes sgFloatUp{from{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,-8px) scale(1.1)}to{opacity:0;transform:translate(-50%,-64px) scale(1)}}
+
+/* ===== intro splash: dark green, logo pop, gold line, tagline, bobbing hint ===== */
+html.nosplash #splash{display:none}
+#splash{background:#2c4430;color:#f0eee7;gap:0}
+#splash::before{background:radial-gradient(circle,rgba(var(--sg-gold),.16) 0%,rgba(var(--sg-gold),.05) 45%,transparent 70%);animation:sgGlow 2.8s ease-in-out infinite alternate}
+#splash img{filter:none;animation:sgPop .75s cubic-bezier(.34,1.56,.64,1) both,sgPulse 2.6s 1s ease-in-out infinite}
+#splash p{margin-top:22px;opacity:0;color:rgba(240,238,231,.6);text-shadow:none;letter-spacing:.22em;text-align:center;animation:sgRise .6s .5s ease forwards}
+#splash p::before{content:"";display:block;width:0;height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,rgba(var(--sg-gold),.7),transparent);animation:sgLine 1s .6s ease forwards}
+#splash small{margin-top:34px;opacity:0;color:rgba(240,238,231,.4);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;animation:sgFade .6s 1.2s forwards,sgBob 2s 1.8s ease-in-out infinite}
+
+/* ===== landing: hero entrance (starts when the splash fades) ===== */
+html.fx .hero .badge,html.fx .hero h1,html.fx .hero .lead,html.fx .hero .cta,html.fx .hero .checks{opacity:0;transform:translateY(34px)}
+html.fx .hero h1{filter:blur(8px)}
+html.fx .stage{clip-path:inset(0 0 100% 0)}
+html.fx.fxgo .hero .badge,html.fx.fxgo .hero h1,html.fx.fxgo .hero .lead,html.fx.fxgo .hero .cta,html.fx.fxgo .hero .checks{opacity:1;transform:none;filter:none;transition:opacity .9s ease,transform 1.1s var(--sg-ease),filter .9s ease}
+html.fx.fxgo .hero .badge{transition-delay:.1s}
+html.fx.fxgo .hero h1{transition-delay:.25s}
+html.fx.fxgo .hero .lead{transition-delay:.45s}
+html.fx.fxgo .hero .cta{transition-delay:.6s}
+html.fx.fxgo .hero .checks{transition-delay:.75s}
+html.fx.fxgo .stage{clip-path:inset(-80px);transition:clip-path 1.4s cubic-bezier(.76,0,.24,1) .15s}
+html.fxgo .float.a{animation:sgFloat 3.6s ease-in-out 1.6s infinite}
+html.fxgo .float.b{animation:sgFloat 4.2s ease-in-out 2.2s infinite}
+
+/* ===== scroll: reveal, progress line, header shadow ===== */
+.rv{opacity:0;transform:translateY(38px)}
+.rv.in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0s),transform 1s var(--sg-ease) var(--d,0s)}
+#sgp{position:fixed;left:0;top:0;width:100%;height:3px;background:var(--green-m,var(--green));transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none}
+.top{transition:box-shadow .35s,background .35s}
+.top .in{transition:padding .35s}
+.top.scrolled{box-shadow:0 10px 30px rgba(24,53,47,.1)}
+.top.scrolled .in{padding-top:.55rem;padding-bottom:.55rem}
+.app header{transition:height .35s,box-shadow .35s}
+.app header.scrolled{box-shadow:0 14px 34px rgba(27,45,38,.18)}
+@media(min-width:901px){.app header.scrolled{height:64px}}
+
+/* ===== hover feel ===== */
+.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--green) 32%,transparent)}
+.btn:not(:disabled):active{transform:scale(.98);box-shadow:none}
+.btn.ghost:not(:disabled):hover{box-shadow:0 10px 24px rgba(27,45,38,.1)}
+.btn svg:last-child{transition:transform .3s}
+.btn:not(:disabled):hover svg:last-child{transform:translateX(5px)}
+.logo img,.brandcard img,.prop img{transition:transform 1.1s var(--sg-ease)}
+.logo:hover img,.brandcard:hover img,.prop:hover img{transform:rotate(360deg)}
+.sub .ic{transition:transform .35s var(--sg-ease)}
+.sub:hover .ic{transform:scale(1.1) rotate(-4deg)}
+.stat{transition:transform .25s,box-shadow .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(37,53,47,.09)}
+.nv svg{transition:background .2s,color .2s,transform .3s var(--sg-ease)}
+.nv:hover svg{transform:scale(1.08) rotate(-4deg)}
+.ans{transition:border-color .15s,background .15s,transform .2s var(--sg-ease),box-shadow .2s}
+.ans:not(:disabled):hover{box-shadow:0 8px 20px rgba(27,45,38,.08)}
+.step{transition:border-color .3s,padding-left .3s var(--sg-ease)}
+.step:hover{border-color:var(--green-m,var(--green));padding-left:1.5rem}
+
+/* ===== app: page-in on view change (class added by fx.js only when the view changes) ===== */
+#main.pgin>*{animation:sgUp .55s var(--sg-ease) calc(var(--i,0)*.07s) backwards}
+#main.pgin .subjects>.sub,#main.pgin .grid3>.panel,#main.pgin .list>.li,#main.pgin .answers>.ans,#main.pgin .cta>.btn{animation:sgUp .55s var(--sg-ease) calc(.15s + var(--i,0)*.06s) backwards}
+#main.pgin .qcard,#main.pgin .result{animation:sgScale .6s var(--sg-ease) .1s backwards}
+#main.pgin #flip{animation:sgScale .6s var(--sg-ease) .15s backwards}
+
+/* ===== quiz feedback (data-ev is set by fx.js for the single render that follows an action) ===== */
+.ans.wrong{animation:none}
+#main[data-ev=swap] .qcard,#main[data-ev=swap] .result{animation:sgScale .5s var(--sg-ease)}
+#main[data-ev=swap] .answers>.ans{animation:sgUp .45s var(--sg-ease) calc(.08s + var(--i,0)*.06s) backwards}
+#main[data-ev=sel] .ans.sel{animation:sgTap .3s var(--sg-ease)}
+#main[data-ev=check] .ans.right{animation:sgRight .5s var(--sg-ease),sgRing .8s ease-out}
+#main[data-ev=check] .ans.wrong{animation:shake .4s}
+#main[data-ev=check] .feedback{animation:sgUp .45s var(--sg-ease) both}
+#main[data-ev=card] #flip{animation:sgScale .4s var(--sg-ease)}
+#main[data-ev=flip] #flip{animation:sgFlipIn .45s var(--sg-ease)}
+.pill b.bump{display:inline-block;animation:sgBump .45s var(--sg-ease)}
+.pill.hit{animation:shake .4s}
+.result .big{position:relative;animation:sgPop .8s cubic-bezier(.34,1.56,.64,1) .1s backwards}
+.result .big::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid currentColor;animation:sgRipple 1.4s ease-out .6s 2 backwards;pointer-events:none}
+.sg-fl{position:fixed;z-index:70;pointer-events:none;font:800 1.1rem Urbanist,system-ui,sans-serif;color:var(--green);animation:sgFloatUp 1.1s var(--sg-ease) forwards}
+[data-theme=dark] .sg-fl{color:#9ad6c1}
+
+/* ===== menus, login, modal ===== */
+.um{transform-origin:top right;animation:sgMenu .28s var(--sg-ease) both}
+.modal{animation:sgFade .25s ease both}
+.modal .card{animation:sgScale .45s var(--sg-ease) .05s both}
+.auth .ah>*{animation:sgUp .7s var(--sg-ease) backwards}
+.auth .ah h2{animation-delay:.12s}
+.auth .ah img{animation:sgPop .75s cubic-bezier(.34,1.56,.64,1) backwards}
+.auth .af{animation:sgUp .6s var(--sg-ease) .1s backwards}
+
+@media(prefers-reduced-motion:reduce){
+  #splash img,#splash small,html.fxgo .float{animation:none!important}
+  .rv{opacity:1;transform:none}
+}
