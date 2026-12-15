@@ -1,11 +1,11 @@
 /* Study Game motion, ported from the SmartBoard system (home.css, portal.css, splash.js, fx.js, loginfx.js).
    Load AFTER app.css. Hidden start states only exist under html.fx / .rv, which are added by script only
    when the visitor allows motion, so nothing is ever left invisible. */
-:root{--sg-ease:cubic-bezier(.2,.7,.2,1);--sg-gold:217,182,106}
+:root{--sg-ease:cubic-bezier(.2,.7,.2,1);--sg-gold:240,190,70;--sg-purple:168,85,247}
 
 /* ===== keyframes (same names/curves as SmartBoard, prefixed sg) ===== */
 @keyframes sgPop{from{opacity:0;transform:scale(.6);filter:blur(12px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
-@keyframes sgPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px rgba(var(--sg-gold),.3))}50%{transform:scale(1.04);filter:drop-shadow(0 0 55px rgba(var(--sg-gold),.55))}}
+@keyframes sgPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 28px rgba(var(--sg-purple),.55))}50%{transform:scale(1.04);filter:drop-shadow(0 0 55px rgba(var(--sg-purple),.9))}}
 @keyframes sgGlow{from{opacity:.55;transform:scale(.95)}to{opacity:1;transform:scale(1.05)}}
 @keyframes sgLine{to{width:min(240px,60vw)}}
 @keyframes sgRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -25,12 +25,12 @@
 
 /* ===== intro splash: dark green, logo pop, gold line, tagline, bobbing hint ===== */
 html.nosplash #splash{display:none}
-#splash{background:#2c4430;color:#f0eee7;gap:0}
-#splash::before{background:radial-gradient(circle,rgba(var(--sg-gold),.16) 0%,rgba(var(--sg-gold),.05) 45%,transparent 70%);animation:sgGlow 2.8s ease-in-out infinite alternate}
+#splash{background:radial-gradient(circle at 50% 42%,#4a1d85 0%,#2a0f4d 38%,#12071f 78%,#0a0412 100%);color:#e9dcff;gap:0}
+#splash::before{background:radial-gradient(circle,rgba(var(--sg-purple),.35) 0%,rgba(124,58,237,.13) 45%,transparent 70%);animation:sgGlow 2.8s ease-in-out infinite alternate}
 #splash img{filter:none;animation:sgPop .75s cubic-bezier(.34,1.56,.64,1) both,sgPulse 2.6s 1s ease-in-out infinite}
-#splash p{margin-top:22px;opacity:0;color:rgba(240,238,231,.6);text-shadow:none;letter-spacing:.22em;text-align:center;animation:sgRise .6s .5s ease forwards}
+#splash p{margin-top:22px;opacity:0;color:#f3e8ff;text-shadow:0 0 12px rgba(var(--sg-purple),.8);letter-spacing:.22em;text-align:center;animation:sgRise .6s .5s ease forwards}
 #splash p::before{content:"";display:block;width:0;height:1px;margin:0 auto 22px;background:linear-gradient(90deg,transparent,rgba(var(--sg-gold),.7),transparent);animation:sgLine 1s .6s ease forwards}
-#splash small{margin-top:34px;opacity:0;color:rgba(240,238,231,.4);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;animation:sgFade .6s 1.2s forwards,sgBob 2s 1.8s ease-in-out infinite}
+#splash small{margin-top:34px;opacity:0;color:rgba(196,168,240,.6);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;animation:sgFade .6s 1.2s forwards,sgBob 2s 1.8s ease-in-out infinite}
 
 /* ===== landing: hero entrance (starts when the splash fades) ===== */
 html.fx .hero .badge,html.fx .hero h1,html.fx .hero .lead,html.fx .hero .cta,html.fx .hero .checks{opacity:0;transform:translateY(34px)}
