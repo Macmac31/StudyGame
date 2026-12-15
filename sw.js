@@ -1,4 +1,4 @@
-const CACHE="studygame-v7";
+const CACHE="studygame-v8";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","app.css","app.js","fx.css","fx.js","install.js","shortcuts.js","subjects.js","manifest.json","icon-192.png","icon-512.png"])))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
