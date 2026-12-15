@@ -153,8 +153,10 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#315f53"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="app.css">
+<script>try{var t=localStorage.getItem('sg_theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script></head>
 <body>
+<div id="splash"><img src="icon-512.png" alt="Study Game"><p>Learn. Play. Level up.</p><small>Tap to continue</small></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 <symbol id="flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-3 2-5 5-5 8-1-1-2-2-2-4-2 2-3 4-3 6a7 7 0 0 0 7 7z"/></symbol>
@@ -178,9 +180,9 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 <!-- LANDING -->
 <div id="landing">
   <div class="top"><div class="in">
-    <div class="logo"><i><svg><use href="#bolt"/></svg></i>Study Game</div>
+    <div class="logo"><img src="icon-192.png" alt="" width="46" height="46">Study Game</div>
     <nav><a href="#subjects">Subjects</a><a href="#" data-go="progress">My progress</a><a href="#how">How it works</a></nav>
-    <div class="r"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">7 day streak</span></div><button class="btn sm" data-start="bio">Play now</button></div>
+    <div class="r"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">0 day streak</span></div><button class="btn sm" data-start="t1">Play now</button></div>
   </div></div>
 
   <section class="hero"><div class="in">
@@ -189,22 +191,22 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
       <h1>Make studying<br />your <span>favorite game.</span></h1>
       <p class="lead">Quick challenges, real progress, and rewards that keep you moving. Pick a subject and start your next winning streak.</p>
       <div class="cta">
-        <button class="btn" data-start="bio">Start today’s challenge <svg><use href="#arrow"/></svg></button>
+        <button class="btn" data-start="t1">Start today’s challenge <svg><use href="#arrow"/></svg></button>
         <a class="btn ghost" href="#subjects" style="text-decoration:none">Explore subjects</a>
       </div>
       <div class="checks"><span><svg><use href="#check"/></svg>5-minute rounds</span><span><svg><use href="#check"/></svg>Track every win</span><span><svg><use href="#check"/></svg>Learn at your pace</span></div>
     </div>
     <div class="stage">
-      <div class="float a"><svg width="20" height="20"><use href="#flame"/></svg><div>7 days<small>Best streak</small></div></div>
+      <div class="float a"><svg width="20" height="20"><use href="#flame"/></svg><div>ITP 130<small>Exam prep</small></div></div>
       <div class="quest">
-        <small>Today’s quest</small><h3>Biology fundamentals</h3>
+        <small>Today’s quest</small><h3>ITP 130 exam review</h3>
         <div class="leaf"><svg><use href="#leaf"/></svg></div>
         <div class="qin">
-          <div class="row"><span class="tag">Biology</span><span>1 of 5</span></div>
-          <p>Which organelle is known as the powerhouse of the cell?</p>
+          <div class="row"><span class="tag">ITP 130</span><span>1 of 6</span></div>
+          <p>Which malware spreads without human action?</p>
           <div class="opts">
-            <div class="opt-m"><b>A</b>Nucleus</div><div class="opt-m on"><b>B</b>Mitochondria</div>
-            <div class="opt-m"><b>C</b>Ribosome</div><div class="opt-m"><b>D</b>Golgi body</div>
+            <div class="opt-m"><b>A</b>Virus</div><div class="opt-m on"><b>B</b>Worm</div>
+            <div class="opt-m"><b>C</b>Trojan</div><div class="opt-m"><b>D</b>Rootkit</div>
           </div>
           <div class="bar"><i style="width:20%"></i></div>
         </div>
@@ -220,7 +222,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
   <section class="sec" id="how">
     <div class="eyebrow">How it works</div><h2>Short rounds, steady progress</h2>
     <div class="how">
-      <div class="step"><h4>Answer 5 questions</h4><p>Each round takes about five minutes. Pick the right answer and check it right away.</p></div>
+      <div class="step"><h4>Answer a short round</h4><p>Each round takes about five minutes. Pick the right answer and check it right away.</p></div>
       <div class="step"><h4>Earn XP, protect your lives</h4><p>Correct answers earn XP. Wrong answers cost a life, so read carefully.</p></div>
       <div class="step"><h4>Keep your streak going</h4><p>Hit your daily XP goal to extend your streak and climb the leaderboard.</p></div>
     </div>
@@ -231,11 +233,13 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 <!-- APP -->
 <div id="app" class="app hidden">
   <header>
-    <div class="logo" style="cursor:pointer" id="homeLogo"><i><svg><use href="#bolt"/></svg></i>Study Game</div>
-    <div style="display:flex;align-items:center"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">7 day streak</span></div><div class="avatar"><svg width="18" height="18"><use href="#user"/></svg></div></div>
+    <div class="logo" style="cursor:pointer" id="homeLogo"><img src="icon-192.png" alt="" width="46" height="46">Study Game</div>
+    <div style="display:flex;align-items:center"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">0 day streak</span></div><div class="avatar"><svg width="18" height="18"><use href="#user"/></svg></div></div>
   </header>
   <aside class="side">
-    <button data-view="learn" class="on"><svg><use href="#home"/></svg>Learn</button>
+    <button data-view="learn" class="on"><svg><use href="#home"/></svg>Quiz</button>
+    <button data-view="guide"><svg><use href="#book"/></svg>Study guide</button>
+    <button data-view="cards"><svg><use href="#pen"/></svg>Flashcards</button>
     <button data-view="practice"><svg><use href="#target"/></svg>Practice</button>
     <button data-view="leaderboard"><svg><use href="#trophy"/></svg>Leaderboard</button>
     <button data-view="profile"><svg><use href="#user"/></svg>Profile</button>
@@ -246,51 +250,63 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 <div class="toast" id="toast"></div>
 
 <script>
-const SUBJECTS = {
-  bio:{name:"Biology fundamentals",field:"Natural sciences",tag:"Biology",sub:"Master the building blocks of life, one question at a time.",icon:"leaf",color:"#e9f7c0",
-    notes:"Cells are the basic unit of life. Organelles such as mitochondria, ribosomes and the nucleus each do a specific job.",
-    q:[
-    ["Which organelle is known as the powerhouse of the cell?",["Nucleus","Mitochondria","Ribosome","Golgi apparatus"],1,"Mitochondria produce most of the cell’s ATP, its usable energy."],
-    ["What molecule carries genetic information?",["DNA","Glucose","ATP","Lipid"],0,"DNA stores the instructions cells use to build proteins."],
-    ["Which process do plants use to make food from light?",["Respiration","Digestion","Photosynthesis","Fermentation"],2,"Photosynthesis turns light, water and CO₂ into glucose and oxygen."],
-    ["Which blood cells carry oxygen?",["White blood cells","Platelets","Plasma","Red blood cells"],3,"Red blood cells contain hemoglobin, which binds oxygen."],
-    ["What do ribosomes make?",["Proteins","Starch","Fats","Water"],0,"Ribosomes read RNA and assemble amino acids into proteins."]]},
-  chem:{name:"Chemistry basics",field:"Natural sciences",tag:"Chemistry",sub:"Atoms, elements and the reactions that connect them.",icon:"flask",color:"#dff0fb",
-    notes:"Elements are arranged on the periodic table by atomic number. Atoms bond to form compounds.",
-    q:[
-    ["What is the chemical symbol for water?",["O₂","H₂O","CO₂","HO"],1,"Each water molecule has two hydrogen atoms and one oxygen atom."],
-    ["Which particle has a negative charge?",["Proton","Neutron","Electron","Nucleus"],2,"Electrons orbit the nucleus and carry a negative charge."],
-    ["What is the pH of a neutral solution?",["0","7","10","14"],1,"pH 7 is neutral. Lower is acidic, higher is basic."],
-    ["Which gas do humans breathe out?",["Oxygen","Hydrogen","Helium","Carbon dioxide"],3,"CO₂ is a waste product of cellular respiration."],
-    ["What is the symbol for gold?",["Au","Ag","Gd","Go"],0,"Au comes from the Latin word aurum."]]},
-  math:{name:"Math essentials",field:"Mathematics",tag:"Math",sub:"Sharpen your number sense with quick puzzles.",icon:"calc",color:"#fdeccd",
-    notes:"Remember the order of operations: parentheses, exponents, multiplication and division, then addition and subtraction.",
-    q:[
-    ["What is 12 × 8?",["86","96","108","92"],1,"12 × 8 = 96."],
-    ["What is the square root of 144?",["10","11","12","14"],2,"12 × 12 = 144."],
-    ["Solve: 3x + 5 = 20. What is x?",["3","4","6","5"],3,"Subtract 5 to get 3x = 15, then divide by 3."],
-    ["How many degrees are in a triangle?",["180","90","270","360"],0,"The interior angles of any triangle add up to 180°."],
-    ["What is 25% of 80?",["15","25","20","30"],2,"80 ÷ 4 = 20."]]},
-  geo:{name:"World geography",field:"Social studies",tag:"Geography",sub:"Countries, capitals and landmarks around the globe.",icon:"globe",color:"#f6e3f2",
-    notes:"Seven continents, five oceans. Capital cities are where national governments sit.",
-    q:[
-    ["What is the capital of Japan?",["Osaka","Kyoto","Tokyo","Nagoya"],2,"Tokyo has been Japan’s capital since 1868."],
-    ["Which is the largest ocean?",["Pacific","Atlantic","Indian","Arctic"],0,"The Pacific covers about a third of Earth’s surface."],
-    ["Which continent is the Sahara Desert in?",["Asia","Australia","South America","Africa"],3,"The Sahara spans much of northern Africa."],
-    ["Which country has the most people?",["USA","India","Brazil","Indonesia"],1,"India is now the most populous country."],
-    ["What is the longest river in South America?",["Amazon","Orinoco","Paraná","Magdalena"],0,"The Amazon is the longest and carries the most water."]]},
-  lit:{name:"English essentials",field:"Language arts",tag:"English",sub:"Grammar, vocabulary and the stories behind them.",icon:"pen",color:"#e4e8fb",
-    notes:"A noun names something, a verb shows action, and an adjective describes a noun.",
-    q:[
-    ["Which word is a verb?",["Quickly","Run","Blue","Happiness"],1,"“Run” describes an action."],
-    ["What is a synonym for “happy”?",["Joyful","Angry","Tired","Quiet"],0,"Joyful means about the same as happy."],
-    ["Who wrote “Romeo and Juliet”?",["Dickens","Austen","Twain","Shakespeare"],3,"Shakespeare wrote it in the 1590s."],
-    ["Which sentence is punctuated correctly?",["Its raining.","It’s raining.","Its’ raining.","Its raining"],1,"“It’s” is short for “it is”."],
-    ["What is the plural of “child”?",["Childs","Childes","Children","Childrens"],2,"“Children” is an irregular plural."]]}
+const T=(name,tag,sub,icon,color,notes,q,cards)=>({name,tag,sub,icon,color,notes,q,cards,field:"ITP 130"});
+const SUBJECTS={
+t1:T("Ethics and decisions","Topics 1–3","Ethics, theories and decision steps.","leaf","#e9f7c0",
+["Ethics is a set of beliefs about right and wrong behavior.","Utilitarian: most benefit. Deontology: duty. Virtue: character. Rights: protect rights. Fairness: equal treatment. Common good: community.","7 steps: facts, stakeholders, consequences, guidelines, options, review, evaluate results.","Topic 3 uses a 9-step framework that starts by describing the problem."],
+[["Which theory is based on duty, regardless of outcome?",["Deontology","Utilitarianism","Virtue","Common good"],"Deontos means duty."],
+["Which approach seeks the greatest benefit over harm?",["Utilitarian","Rights","Virtue","Fairness"],"It judges by consequences."],
+["A habit that inclines people to do what is acceptable is a…",["Virtue","Vice","Value system","Moral code"],"A vice is the opposite."],
+["What is the first of the 7 decision-making steps?",["Get the facts","Review the decision","Develop options","Identify stakeholders"],"Facts come first."],
+["Which company was known for the “35-day month”?",["Computer Associates","WorldCom","Qwest","Adelphia"],"It inflated quarterly revenue."]],
+[["Ethics","Beliefs about right and wrong behavior"],["Integrity","Acting by a personal code in all situations"],["Ethical dilemma","Uncertainty about what is morally right"],["Fairness approach","Treat everyone the same, no favoritism"]]),
+t4:T("IT workers and society","Topics 4–5","Professionals, users and social context.","user","#dff0fb",
+["Legally, IT workers are not professionals: not licensed, not liable for malpractice.","6 relationships: employers, clients, suppliers, professionals, users, society.","Certification is voluntary. A license is government permission.","Digital divide obstacles: geography, income, ethnicity, age, education. RSI comes from repeated movement."],
+[["What is the greatest predictor of ICT use?",["Income","Age","Geography","Gender"],"Per the Topic 5 slides."],
+["Failing to act as a reasonable person would is…",["Negligence","Fraud","Bribery","Piracy"],"It is the basis of malpractice."],
+["A license is permission issued by…",["The government","A vendor","An employer","A client"],"Certification comes from an organization."],
+["Losing job skills because work changes is called…",["Diskilling","Outsourcing","Telecommuting","Profiling"],"Job content or procedures change."],
+["Theory X management is…",["Top-down and autocratic","Empowering","Remote","Team-led"],"Theory Y empowers employees."]],
+[["Digital divide","Technology inequality within and between countries"],["Duty of care","Obligation to protect others from unreasonable harm"],["Ergonomics","Designing safe, comfortable human–machine interaction"],["Compliance","Following policies, guidelines and laws"]]),
+t6:T("IP and open source","Topics 6–7","RA 8293, copyright and licenses.","book","#fdeccd",
+["Works are protected from the moment of creation.","Literary works: life + 50 years. Patent: 20 years. Trademark: 10, renewable.","GPL: strong copyleft. LGPL: linking allowed. BSD/MIT: no copyleft.","License gives permission. Assignment transfers ownership."],
+[["How long is copyright on literary works?",["Life plus 50 years","20 years","25 years","10 years"],"Counted after the author’s death."],
+["Which license has strong copyleft?",["GPL","BSD","MIT","AFL"],"Derivatives keep the same license."],
+["An invention patent lasts…",["20 years from filing","10 years","50 years","Forever"],"Under RA 8293."],
+["Human-readable programming statements are…",["Source code","Object code","Binary","Firmware"],"Object code is run by the processor."],
+["Which IP protects only a product’s appearance?",["Industrial design","Patent","Trademark","Geographical indication"],"Patents protect technical solutions."]],
+[["Copyright","Protects original expressions"],["Trademark","Identifies a seller’s goods or services"],["Copyleft","Derivatives must use the same license"],["Fair use","Defense for criticism, teaching, research and similar uses"]]),
+t8:T("Privacy and cybercrime","Topics 8–9","RA 10173, attacks and response.","target","#f6e3f2",
+["Privacy principles: transparency, legitimate purpose, proportionality.","8 rights: informed, access, object, erasure, rectify, portability, damages, complain.","Virus needs human action; worm does not.","Expected cost = probability × cost."],
+[["Who enforces the Data Privacy Act?",["National Privacy Commission","NBI","DICT alone","PNP"],"The NPC was created by RA 10173."],
+["Religion is what type of information?",["Sensitive personal","Personal","Privileged","Public"],"It needs stricter protection."],
+["Collecting more data than needed breaks…",["Proportionality","Transparency","Portability","Consent form rules"],"Collect only what is necessary."],
+["30% chance of a ₱2,000,000 loss. Expected cost?",["₱600,000","₱60,000","₱2,000,000","₱1,400,000"],"0.30 × 2,000,000."],
+["Which malware spreads without human action?",["Worm","Virus","Trojan horse","Logic bomb"],"It duplicates itself."],
+["Phishing by text message is…",["Smishing","Vishing","Spear-phishing","Spoofing"],"SMS plus phishing."]],
+[["Controller (PIC)","Decides how personal data is processed"],["Processor (PIP)","Processes data for the controller"],["Zero-day","Attack before a fix exists"],["Computer forensics","Identify, collect, examine and preserve evidence"]]),
+t10:T("Speech and IT organizations","Topics 10–11","Free speech, social media and work.","globe","#e4e8fb",
+["Constitution Art. III, Sec. 4 protects speech, mainly against government.","Slander is spoken; libel is written. Cyber libel: RA 10175.","H-1B: 6 years maximum. Vizcaino v. Microsoft turned on control.","Green computing: less power, fewer hazards, recycling."],
+[["Written defamation is called…",["Libel","Slander","Perjury","Sedition"],"Slander is spoken."],
+["Which US law was upheld?",["CIPA","CDA","COPA","None of these"],"CDA and COPA were struck down."],
+["What decided Vizcaino v. Microsoft?",["Degree of control","Salary","Job title","Nationality"],"Control shows who is an employee."],
+["Qui tam lets…",["A citizen sue for the government","A firm hire abroad","A school filter sites","A worker join a union"],"False Claims Act."],
+["First whistle-blowing step?",["Assess seriousness","Tell the media","Resign","Escalate"],"Then document."]],
+[["Miller test","Prurient interest, offensive sexual conduct, no serious value"],["Contingent work","No contract for long-term employment"],["Offshore outsourcing","Outside provider with workers abroad"],["EPEAT","Rates electronics on 51 environmental criteria"]]),
+t12:T("Social impact of AI","Topic 12","Benefits, risks and policy.","spark","#fbe3d9",
+["Narrow AI exists; AGI does not yet.","IMF: about 40% of jobs affected, not necessarily replaced.","Risks: inequality, addiction, privacy, misinformation, energy.","Policy needs oversight, transparency, accountability."],
+[["AI built for one specific task is…",["Narrow AI","AGI","Super AI","General AI"],"Also called weak AI."],
+["Recommending what similar users liked is…",["Collaborative filtering","Content-based filtering","Sentiment analysis","URL filtering"],"It compares users."],
+["Which case involved microtargeting?",["Cambridge Analytica","Vizcaino","Disini","Jacobsen"],"Voter data was used for ads."],
+["Clearview AI is cited for…",["Scraping photos without consent","Self-driving cars","Spam filtering","Art auctions"],"It built a face database."],
+["According to the slides, the IMF says AI affects about…",["40% of jobs","10% of jobs","67% of jobs","90% of jobs"],"Affect is not the same as replace."]],
+[["AGI","Proposed human-like general intelligence"],["NLP","Machines interpreting human language"],["Precarious work","Unstable work with limited protection"],["Skill mismatch","Gap between skills and job needs"]])
 };
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+for(const s of Object.values(SUBJECTS)){s.src=s.q;}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const ic=(n,s)=>`<svg${s?` width="${s}" height="${s}"`:''}><use href="#${n}"/></svg>`;
-const S={xp:760,dailyXP:68,streak:7,lives:3,view:"learn",key:"bio",i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,rounds:0};
+const S={xp:0,dailyXP:0,streak:0,lives:3,view:"learn",key:"t1",card:0,flip:false,i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,rounds:0};
 
 function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
 
@@ -301,7 +317,7 @@ $("#subjectGrid").innerHTML=Object.entries(SUBJECTS).map(([k,s])=>`
 
 function showApp(view){$("#landing").classList.add("hidden");$("#app").classList.remove("hidden");window.scrollTo(0,0);setView(view||"learn")}
 function showLanding(){$("#app").classList.add("hidden");$("#landing").classList.remove("hidden");window.scrollTo(0,0)}
-function start(k){Object.assign(S,{key:k,i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,lives:3});showApp("learn")}
+function start(k){const s=SUBJECTS[k];s.q=mix(s.src).map(([t,o,e])=>{const m=mix(o);return [t,m,m.indexOf(o[0]),e]});Object.assign(S,{started:true,key:k,i:0,sel:null,checked:false,notes:false,done:false,correct:0,answered:0,lives:3});showApp("learn")}
 
 document.addEventListener("click",e=>{
   const st=e.target.closest("[data-start]");if(st){start(st.dataset.start);return}
@@ -313,7 +329,7 @@ function setView(v){S.view=v;$$(".side>button").forEach(b=>b.classList.toggle("o
 function pill(){return `<div class="stats"><div class="pill">${ic("heart",17)}<b>${S.lives}</b><span>lives</span></div><div class="pill" style="">${ic("bolt",17)}<b>${S.xp}</b><span>XP</span></div></div>`}
 function daily(){const p=Math.min(100,S.dailyXP);$("#dailyBar").style.width=p+"%";$("#dailyTxt").textContent=`${Math.min(S.dailyXP,100)} / 100 XP`;$$(".streakTxt").forEach(e=>e.textContent=`${S.streak} day streak`)}
 
-function render(){daily();({learn:learn,practice:practice,leaderboard:board,profile:profile})[S.view]()}
+function render(){daily();({learn:S.started?learn:practice,guide:guide,cards:cards,practice:practice,leaderboard:board,profile:profile})[S.view]()}
 
 function learn(){
   const s=SUBJECTS[S.key],q=s.q[S.i],total=s.q.length;
@@ -332,7 +348,7 @@ function learn(){
       <div class="top2"><div><span class="tag">${s.tag}</span><span>${ic("clock",15)}Question ${S.i+1} of ${total}</span></div><h2>${q[0]}</h2></div>
       <div class="answers">${ans}</div>
       ${S.checked?`<div class="feedback ${ok?"ok":"no"}">${ok?"Correct! +8 XP. ":"Not quite. "}${q[3]}</div>`:""}
-      ${S.notes?`<div class="notes">${s.notes}</div>`:""}
+      ${S.notes?`<div class="notes">${s.notes.join("<br>")}</div>`:""}
       <div class="foot"><button class="link" id="notesBtn">${ic("book",16)}${S.notes?"Hide":"Review"} lesson notes</button>
       <button class="btn" id="mainBtn" ${S.sel===null?"disabled":""}>${S.checked?(S.i+1===total?"Finish round":"Next question"):"Check answer"} ${ic("arrow",16)}</button></div></div>`;
   }
@@ -356,8 +372,15 @@ function learn(){
   const t=$("#toSubjects");if(t)t.onclick=()=>setView("practice");
 }
 
+const chips=()=>`<div class="cta">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="btn sm ${k===S.key?"":"ghost"}" data-topic="${k}">${s.tag}</button>`).join("")}</div>`;
+const head=(t,p)=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div></div>`;
+function guide(){$("#main").innerHTML=head("Study guide","Key points for every topic.")+Object.values(SUBJECTS).map(s=>`<div class="panel prog"><span class="tag">${s.tag}</span><h3 style="margin:.7rem 0">${s.name}</h3><ul style="padding-left:1.1rem;line-height:1.7">${s.notes.map(n=>`<li>${n}</li>`).join("")}${s.cards.map(c=>`<li><b>${c[0]}:</b> ${c[1]}</li>`).join("")}</ul></div>`).join("")}
+function cards(){const c=SUBJECTS[S.key].cards,x=c[S.card];$("#main").innerHTML=head("Flashcards","Tap the card to flip it.")+chips()+`<button class="panel result" id="flip" style="width:100%;min-height:16rem"><span class="tag">${S.flip?"Answer":"Term"} · ${S.card+1} of ${c.length}</span><h2 style="margin-top:1.5rem">${x[S.flip?1:0]}</h2></button><div class="cta"><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next card</button></div>`;
+$("#flip").onclick=()=>{S.flip=!S.flip;cards()};const go=d=>{S.card=(S.card+d+c.length)%c.length;S.flip=false;cards()};$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);
+$$("[data-topic]").forEach(b=>b.onclick=()=>{S.key=b.dataset.topic;S.card=0;S.flip=false;S.started=false;cards()})}
+
 function practice(){
-  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("target",14)}Practice</div><h1>Pick a subject</h1><p>Start a fresh 5-question round.</p></div>${pill()}</div>
+  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("target",14)}Practice</div><h1>Pick a subject</h1><p>Start a fresh quiz round.</p></div>${pill()}</div>
   <div class="subjects" style="margin-top:1.8rem">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="sub" data-start="${k}"><div class="ic" style="background:${s.color}">${ic(s.icon,22)}</div><h3>${s.name}</h3><p>${s.sub}</p><div class="meta"><span>${s.q.length} questions</span><span>+${s.q.length*8} XP</span></div></button>`).join("")}</div>`;
 }
 function board(){
@@ -374,5 +397,8 @@ function profile(){
   <div class="panel prog" style="margin:0"><div class="row"><span>Daily challenge</span><span>${Math.min(S.dailyXP,100)} / 100 XP</span></div><div class="bar"><i style="width:${Math.min(100,S.dailyXP)}%"></i></div></div>`;
 }
 </script>
+<div id="ov"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
