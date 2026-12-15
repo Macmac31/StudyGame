@@ -166,6 +166,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
 <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
 <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol>
 </defs></svg>
 
@@ -189,12 +190,12 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
       <div class="checks"><span><svg><use href="#check"/></svg>5-minute rounds</span><span><svg><use href="#check"/></svg>Track every win</span><span><svg><use href="#check"/></svg>Learn at your pace</span></div>
     </div>
     <div class="stage">
-      <div class="float a"><svg width="20" height="20"><use href="#flame"/></svg><div>ITP 130<small>Exam prep</small></div></div>
+      <div class="float a"><svg width="20" height="20"><use href="#flame"/></svg><div>Any subject<small>Upload your notes</small></div></div>
       <div class="quest">
-        <small>Today’s quest</small><h3>ITP 130 exam review</h3>
+        <small>Today’s quest</small><h3>Your study round</h3>
         <div class="leaf"><svg><use href="#leaf"/></svg></div>
         <div class="qin">
-          <div class="row"><span class="tag">ITP 130</span><span>1 of 6</span></div>
+          <div class="row"><span class="tag">Sample</span><span>1 of 6</span></div>
           <p>Which malware spreads without human action?</p>
           <div class="opts">
             <div class="opt-m"><b>A</b>Virus</div><div class="opt-m on"><b>B</b>Worm</div>
@@ -214,9 +215,9 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
   <section class="sec" id="how">
     <div class="eyebrow">How it works</div><h2>Short rounds, steady progress</h2>
     <div class="how">
-      <div class="step"><h4>Answer a short round</h4><p>Each round takes about five minutes. Pick the right answer and check it right away.</p></div>
+      <div class="step"><h4>Add your own notes</h4><p>Upload a PDF, slides or Word file and get flashcards, a quiz and a study guide automatically.</p></div>
       <div class="step"><h4>Earn XP, protect your lives</h4><p>Correct answers earn XP. Wrong answers cost a life, so read carefully.</p></div>
-      <div class="step"><h4>Keep your streak going</h4><p>Hit your daily XP goal to extend your streak and climb the leaderboard.</p></div>
+      <div class="step"><h4>Keep your streak going</h4><p>Hit your daily XP goal to extend your streak and keep your progress growing.</p></div>
     </div>
   </section>
   <footer>Study Game · Learn a little every day.</footer>
@@ -235,7 +236,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
       <button class="nv" data-view="guide"><svg><use href="#book"/></svg><span>Study guide</span></button>
       <button class="nv" data-view="cards"><svg><use href="#pen"/></svg><span>Flashcards</span></button>
       <button class="nv" data-view="practice"><svg><use href="#target"/></svg><span>Practice</span></button>
-      <button class="nv" data-view="leaderboard"><svg><use href="#trophy"/></svg><span>Leaderboard</span></button>
+      <button class="nv" data-view="subjects"><svg><use href="#layers"/></svg><span>Subjects</span></button>
     </nav>
     <div class="daily"><div class="dh"><span class="dico"><svg><use href="#spark"/></svg></span><div><h4>Daily challenge</h4><em id="dailyTxt"></em></div></div><div class="bar"><i id="dailyBar"></i></div></div>
     <div class="sc botcard">
@@ -245,7 +246,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
   </aside>
   <div class="mainwrap">
     <header>
-      <div class="prop"><img src="icon-192.png" alt="" width="40" height="40"><div><small>Course</small><strong>ITP 130 Exam Prep</strong></div></div>
+      <div class="prop"><img src="icon-192.png" alt="" width="40" height="40"><div><small>Course</small><strong>Study Game</strong></div></div>
       <div class="hr">
         <div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">0 day streak</span></div>
         <button class="tt mobonly" id="mtheme" aria-label="Switch light or dark mode"><svg><use href="#sun"/></svg></button>
@@ -338,7 +339,7 @@ function setView(v){S.view=v;$$(".side [data-view]").forEach(b=>b.classList.togg
 function pill(){return `<div class="stats"><div class="pill">${ic("heart",17)}<b>${S.lives}</b><span>lives</span></div><div class="pill" style="">${ic("bolt",17)}<b>${S.xp}</b><span>XP</span></div></div>`}
 function daily(){const p=Math.min(100,S.dailyXP);$("#dailyBar").style.width=p+"%";$("#dailyTxt").textContent=`${Math.min(S.dailyXP,100)} / 100 XP`;$$(".streakTxt").forEach(e=>e.textContent=`${S.streak} day streak`)}
 
-function render(){daily();({learn:S.started?learn:practice,guide:guide,cards:cards,practice:practice,leaderboard:board,profile:profile})[S.view]()}
+function render(){daily();({learn:S.started?learn:practice,guide:guide,cards:cards,practice:practice,subjects:subjectsView,profile:profile})[S.view]()}
 
 function learn(){
   const s=SUBJECTS[S.key],q=s.q[S.i],total=s.q.length;
@@ -381,7 +382,7 @@ function learn(){
   const t=$("#toSubjects");if(t)t.onclick=()=>setView("practice");
 }
 
-const chips=()=>`<div class="cta">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="btn sm ${k===S.key?"":"ghost"}" data-topic="${k}">${s.tag}</button>`).join("")}</div>`;
+const chips=()=>{const g={};Object.keys(SUBJECTS).forEach(k=>{const f=SUBJECTS[k].field||"My subjects";(g[f]=g[f]||[]).push(k)});return Object.keys(g).map(f=>`<div class="chipgrp"><div class="eyebrow">${f}</div><div class="cta">${g[f].map(k=>`<button class="btn sm ${k===S.key?"":"ghost"}" data-topic="${k}">${SUBJECTS[k].tag}</button>`).join("")}</div></div>`).join("")};
 const head=(t,p)=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div></div>`;
 function guide(){$("#main").innerHTML=head("Study guide","Key points for every topic.")+Object.values(SUBJECTS).map(s=>`<div class="panel prog"><span class="tag">${s.tag}</span><h3 style="margin:.7rem 0">${s.name}</h3><ul style="padding-left:1.1rem;line-height:1.7">${s.notes.map(n=>`<li>${n}</li>`).join("")}${s.cards.map(c=>`<li><b>${c[0]}:</b> ${c[1]}</li>`).join("")}</ul></div>`).join("")}
 function cards(){const c=SUBJECTS[S.key].cards,x=c[S.card];$("#main").innerHTML=head("Flashcards","Tap the card to flip it.")+chips()+`<button class="panel result" id="flip" style="width:100%;min-height:16rem"><span class="tag">${S.flip?"Answer":"Term"} · ${S.card+1} of ${c.length}</span><h2 style="margin-top:1.5rem">${x[S.flip?1:0]}</h2></button><div class="cta"><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next card</button></div>`;
@@ -391,11 +392,6 @@ $$("[data-topic]").forEach(b=>b.onclick=()=>{S.key=b.dataset.topic;S.card=0;S.fl
 function practice(){
   $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("target",14)}Practice</div><h1>Pick a subject</h1><p>Start a fresh quiz round.</p></div>${pill()}</div>
   <div class="subjects" style="margin-top:1.8rem">${Object.entries(SUBJECTS).map(([k,s])=>`<button class="sub" data-start="${k}"><div class="ic" style="background:${s.color}">${ic(s.icon,22)}</div><h3>${s.name}</h3><p>${s.sub}</p><div class="meta"><span>${s.q.length} questions</span><span>+${s.q.length*8} XP</span></div></button>`).join("")}</div>`;
-}
-function board(){
-  const rows=[["Maya R.",1240,"#d98b6f"],["Jordan K.",1105,"#6f9bd9"],["Sam T.",910,"#a07fc0"],["You",S.xp,"#294533"],["Lena P.",702,"#d9a96f"],["Ravi S.",655,"#6fc0a0"]].sort((a,b)=>b[1]-a[1]);
-  $("#main").innerHTML=`<div class="head"><div><div class="eyebrow">${ic("trophy",14)}Leaderboard</div><h1>This week’s top learners</h1><p>Earn XP to climb the ranks.</p></div>${pill()}</div>
-  <div class="panel list" style="margin-top:1.8rem">${rows.map((r,i)=>`<div class="li ${r[0]==="You"?"me":""}"><span class="rk">#${i+1}</span><span class="av" style="background:${r[2]}">${r[0][0]}</span>${r[0]}<span class="xp">${r[1]} XP</span></div>`).join("")}</div>`;
 }
 function profile(){
   const acc=S.answered?Math.round(S.correct/S.answered*100)+"%":"–";
@@ -407,6 +403,7 @@ function profile(){
 }
 </script>
 <script src="app.js"></script>
+<script src="subjects.js"></script>
 <script src="fx.js"></script>
 </body>
 </html>

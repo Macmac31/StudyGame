@@ -79,7 +79,7 @@ html.fxgo .float.b{animation:sgFloat 4.2s ease-in-out 2.2s infinite}
 
 /* ===== app: page-in on view change (class added by fx.js only when the view changes) ===== */
 #main.pgin>*{animation:sgUp .55s var(--sg-ease) calc(var(--i,0)*.07s) backwards}
-#main.pgin .subjects>.sub,#main.pgin .grid3>.panel,#main.pgin .list>.li,#main.pgin .answers>.ans,#main.pgin .cta>.btn{animation:sgUp .55s var(--sg-ease) calc(.15s + var(--i,0)*.06s) backwards}
+#main.pgin .subjects>.sub,#main.pgin .sgrid>.scard,#main.pgin .grid3>.panel,#main.pgin .list>.li,#main.pgin .answers>.ans,#main.pgin .cta>.btn{animation:sgUp .55s var(--sg-ease) calc(.15s + var(--i,0)*.06s) backwards}
 #main.pgin .qcard,#main.pgin .result{animation:sgScale .6s var(--sg-ease) .1s backwards}
 #main.pgin #flip{animation:sgScale .6s var(--sg-ease) .15s backwards}
 
@@ -138,3 +138,4 @@ html.sg-tx *,html.sg-tx *::before,html.sg-tx *::after{transition:background-colo
   .step:hover{padding-left:1.2rem}
   .stat::after{display:none}
 }
+.scard.fresh{animation:sgScale .6s var(--sg-ease),sgRing .9s ease-out;border-color:var(--green-m)}

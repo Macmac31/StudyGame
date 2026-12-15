@@ -98,7 +98,7 @@
       if (ev === 'pgin') {
         main.classList.add('pgin');
         [].forEach.call(main.children, function (e, i) { e.style.setProperty('--i', i); });
-        idx('.subjects>.sub'); idx('.grid3>.panel'); idx('.list>.li'); idx('.answers>.ans'); idx('.cta>.btn');
+        idx('.subjects>.sub'); idx('.sgrid>.scard'); idx('.grid3>.panel'); idx('.list>.li'); idx('.answers>.ans'); idx('.cta>.btn');
         $$('.stat b', main).forEach(function (b) {
           var m = /^(\d+)(%?)$/.exec(b.textContent.trim()); if (m) count(b, 0, +m[1], m[2]);
         });
