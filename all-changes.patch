@@ -1,0 +1,328 @@
+diff --git a/app.css b/app.css
+index 5476bfb..562ad95 100644
+--- a/app.css
++++ b/app.css
+@@ -150,6 +150,7 @@ main{max-width:1180px;padding:2rem 2.5rem 3rem}
+ [data-theme=dark] .btn.danger{background:#3a2420;color:#f0a391}
+ [data-theme=dark] .mi.coral{background:#3a2420;color:#f0a391}[data-theme=dark] .mi.green{background:#1b3329;color:#85d3ae}[data-theme=dark] .mi.purple{background:#292640;color:#b7b0e8}[data-theme=dark] .mi.gold{background:#382b1d;color:#e8bd86}
+ [data-theme=dark] .app header{box-shadow:0 10px 28px #0006}
++[data-theme=dark] .sub .ic,[data-theme=dark] .scard .ic,[data-theme=dark] .gdet .ic{color:#25352f}
+ 
+ /* ===== tablets and phones ===== */
+ @media(max-width:1100px){.set{grid-template-columns:1fr}}
+@@ -269,4 +270,17 @@ img,svg{max-width:100%}
+ .gdet .gbody h4{margin:1.2rem 0 .3rem;font-size:.95rem;letter-spacing:-.02em}
+ @media(max-width:640px){.addbox{padding:1.1rem}.addbox .f{grid-template-columns:1fr}.sgrid{grid-template-columns:1fr}.gdet summary{padding:.9rem 1rem}.gdet .gbody{padding:0 1rem 1.1rem}.gdet summary .lnk{display:none}}
+ 
+-.chipgrp{margin:1.1rem 0 .2rem}.chipgrp .cta{margin:.6rem 0 0}
+\ No newline at end of file
++.chipgrp{margin:1.1rem 0 .2rem}.chipgrp .cta{margin:.6rem 0 0}
++/* ===== Install App button + help dialog ===== */
++.installBtn[hidden]{display:none!important}
++.installBtn svg{width:1.05em;height:1.05em;flex:none}
++@media(max-width:700px){.top .r .installBtn{display:none}}
++#installHelp{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:1rem;background:#0009;backdrop-filter:blur(3px)}
++.ih-box{position:relative;width:100%;max-width:420px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:1.4rem;padding:1.6rem 1.5rem 1.4rem;box-shadow:0 20px 60px #0006;text-align:left}
++.ih-box img{border-radius:12px;display:block;margin-bottom:.8rem}
++.ih-box h3{font-size:1.25rem;letter-spacing:-.03em;margin-bottom:.8rem}
++.ih-box ol{padding-left:1.2rem;display:grid;gap:.6rem;font-size:.9rem;line-height:1.5;color:var(--muted);margin-bottom:1.3rem}
++.ih-box ol b{color:var(--ink)}
++.ih-box .btn{width:100%}
++.ih-x{position:absolute;top:.6rem;right:.8rem;font-size:1.6rem;line-height:1;color:var(--muted);width:2.2rem;height:2.2rem;border-radius:50%}
++.ih-x:hover{background:var(--soft);color:var(--ink)}
+diff --git a/app.js b/app.js
+index de9769d..42f7917 100644
+--- a/app.js
++++ b/app.js
+@@ -36,11 +36,14 @@ profile=function(){const acc=S.answered?Math.round(S.correct/S.answered*100)+"%"
+     <div class="swatches">${["#7b2ff2","#9c4a1f","#315f53","#3b5bdb","#1f7a8c","#4b4b5a"].map(c=>`<button class="sw" data-ac="${c}" style="--c:${c}" aria-label="Accent ${c}"></button>`).join("")}</div>
+     <div class="row"><button class="btn ghost sm" id="inst">Install app</button></div>
+     ${ios?'<p class="mut" style="margin-top:.6rem">On iPhone: tap Share, then Add to Home Screen.</p>':""}</div>
++  <div class="card"><h3>Keyboard</h3><p class="mut">Blocks shortcuts such as Ctrl+I, Ctrl+U, Ctrl+S, F12 and Alt+arrows while you study. Typing, Tab and Enter still work.</p>
++    <div class="row"><button class="btn ghost sm" id="shortTog" role="switch" aria-checked="true">${typeof sgShortLabel==="function"?sgShortLabel():"Shortcut blocking: On"}</button><button class="btn ghost sm" id="focusBtn">Focus mode</button></div>
++    <p class="mut" style="margin-top:.6rem">Browsers never let a website block Ctrl+W, Ctrl+T, Ctrl+N or Alt+F4, so you'll get a confirmation if you try to leave mid-round. Focus mode (Chrome/Edge) goes fullscreen and asks the browser to capture those keys too.</p></div>
+   <div class="card"><h3>Progress</h3><p class="mut">XP, streak and rounds are saved on this device only.</p>
+     <div class="row"><button class="btn danger sm" id="reset">Reset progress</button></div></div></div></div>`;
+   markSettings();
+   $$("[data-th]").forEach(b=>b.onclick=()=>setTheme(b.dataset.th));$$("[data-ac]").forEach(b=>b.onclick=()=>accent(b.dataset.ac));
+-  $("#inst").onclick=()=>installer?installer.prompt():toast(ios?"Tap Share, then Add to Home Screen":"Use your browser menu: Add to Home screen");
++  $("#inst").onclick=()=>sgInstall();
+   $("#prof").onsubmit=e=>{e.preventDefault();P.n=e.target.elements.n.value.trim()||P.n;save();avatar();toast("Name saved");profile()};
+   $("#pf").onchange=e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),m=Math.min(img.width,img.height);c.width=c.height=200;c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,200,200);P.img=c.toDataURL("image/jpeg",.85);save();avatar();profile()};img.src=URL.createObjectURL(file)};
+   const rm=$("#rmpic");if(rm)rm.onclick=()=>{delete P.img;save();avatar();profile()};
+@@ -58,7 +61,6 @@ $("#mtheme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark
+ $("#newRound").onclick=()=>setView("practice");
+ $("#collapse").onclick=()=>{const m=$("#app").classList.toggle("side-min");localStorage.setItem("sg_min",m?"1":"")};
+ if(localStorage.getItem("sg_min"))$("#app").classList.add("side-min");
+-addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e});
+ if(localStorage.getItem("sg_accent"))accent(localStorage.getItem("sg_accent"));
+ load();
+ const sp=$("#splash"),end=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),800)};sp.onclick=end;setTimeout(end,2600);
+diff --git a/index.html b/index.html
+index 6d639fa..7ec5632 100644
+--- a/index.html
++++ b/index.html
+@@ -77,7 +77,7 @@ h1 span{color:var(--green-m);background:linear-gradient(transparent 82%,var(--li
+ .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+ .sub{text-align:left;background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 0 var(--line)}
+ .sub:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--line)}
+-.sub .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:1.6rem}
++.sub .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:1.6rem;color:#25352f}
+ .sub h3{font-size:1.15rem;letter-spacing:-.03em}.sub p{font-size:.82rem;color:var(--muted);margin:.4rem 0 1.2rem;line-height:1.5;font-weight:500}
+ .sub .meta{font-size:.72rem;font-weight:700;color:var(--green-m);display:flex;justify-content:space-between}
+ .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;padding-bottom:5rem}
+@@ -168,6 +168,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></symbol>
++<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+ </defs></svg>
+ 
+ <!-- LANDING -->
+@@ -175,7 +176,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
+   <div class="top"><div class="in">
+     <div class="logo"><img src="icon-192.png" alt="" width="46" height="46">Study Game</div>
+     <nav><a href="#subjects">Subjects</a><a href="#" data-go="progress">My progress</a><a href="#how">How it works</a></nav>
+-    <div class="r"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">0 day streak</span></div><button class="btn sm" data-start="t1">Play now</button></div>
++    <div class="r"><div class="pill"><svg><use href="#flame"/></svg><span class="streakTxt">0 day streak</span></div><button class="btn sm ghost installBtn" type="button"><svg><use href="#download"/></svg>Install App</button><button class="btn sm" data-start="t1">Play now</button></div>
+   </div></div>
+ 
+   <section class="hero"><div class="in">
+@@ -186,6 +187,7 @@ main{padding:2.2rem 2.5rem 3rem;max-width:1050px;width:100%;margin:0 auto}
+       <div class="cta">
+         <button class="btn" data-start="t1">Start today’s challenge <svg><use href="#arrow"/></svg></button>
+         <a class="btn ghost" href="#subjects" style="text-decoration:none">Explore subjects</a>
++        <button class="btn ghost installBtn" type="button"><svg><use href="#download"/></svg>Install App</button>
+       </div>
+       <div class="checks"><span><svg><use href="#check"/></svg>5-minute rounds</span><span><svg><use href="#check"/></svg>Track every win</span><span><svg><use href="#check"/></svg>Learn at your pace</span></div>
+     </div>
+@@ -405,5 +407,7 @@ function profile(){
+ <script src="app.js"></script>
+ <script src="subjects.js"></script>
+ <script src="fx.js"></script>
++<script src="install.js"></script>
++<script src="shortcuts.js"></script>
+ </body>
+ </html>
+\ No newline at end of file
+diff --git a/install.js b/install.js
+new file mode 100644
+index 0000000..65ea343
+--- /dev/null
++++ b/install.js
+@@ -0,0 +1,105 @@
++/* Install App button: one-tap install where the browser allows it, step-by-step help where it doesn't (iOS, Safari, Firefox). */
++(function () {
++  var deferred = null;
++  var ua = navigator.userAgent;
++  var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
++  var isAndroid = /android/i.test(ua);
++  var isFirefox = /firefox|fxios/i.test(ua);
++  var isEdge = /edg/i.test(ua);
++  var isSafariMac = !isIOS && /safari/i.test(ua) && !/chrome|chromium|crios|edg|android/i.test(ua);
++
++  function installed() {
++    try {
++      return matchMedia("(display-mode: standalone)").matches ||
++             matchMedia("(display-mode: window-controls-overlay)").matches ||
++             navigator.standalone === true;
++    } catch (e) { return false; }
++  }
++  function refresh() {
++    var hide = installed();
++    document.querySelectorAll(".installBtn").forEach(function (b) { b.hidden = hide; });
++  }
++  function say(t) { if (typeof toast === "function") toast(t); }
++
++  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
++  addEventListener("appinstalled", function () { deferred = null; refresh(); closeHelp(); say("Study Game installed"); });
++  try { matchMedia("(display-mode: standalone)").addEventListener("change", refresh); } catch (e) {}
++
++  var svgShare = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
++
++  function steps() {
++    if (location.protocol === "file:") {
++      return { title: "Open the website first", list: ["Installing only works from the hosted website (https), not from a file on your computer.", "Open the Study Game link in your browser, then tap Install App again."] };
++    }
++    if (isIOS) {
++      return { title: "Add to your Home Screen", list: [
++        "Open this page in <b>Safari</b> (or tap the menu in your browser if it has one).",
++        "Tap the <b>Share</b> button " + svgShare + " at the bottom (or top) of the screen.",
++        "Scroll down and tap <b>Add to Home Screen</b>.",
++        "Tap <b>Add</b>. Study Game now opens like a normal app."] };
++    }
++    if (isAndroid) {
++      return { title: "Install on your phone", list: [
++        "Tap the <b>&#8942; menu</b> in the top corner of your browser.",
++        "Tap <b>Install app</b> (or <b>Add to Home screen</b>).",
++        "Confirm. Study Game appears on your home screen."] };
++    }
++    if (isSafariMac) {
++      return { title: "Add to your Dock", list: [
++        "In the menu bar, click <b>File</b>.",
++        "Choose <b>Add to Dock&hellip;</b> (needs macOS Sonoma or newer).",
++        "Click <b>Add</b>."] };
++    }
++    if (isFirefox) {
++      return { title: "Your browser can't install apps", list: [
++        "Firefox on desktop doesn't support installing web apps.",
++        "Open Study Game in <b>Chrome</b> or <b>Edge</b> and tap Install App there, or on Android use Firefox's menu &rarr; <b>Install</b>."] };
++    }
++    return { title: "Install on your computer", list: [
++      "Look for the <b>install icon</b> at the right end of the address bar and click it.",
++      isEdge ? "Or open the <b>&hellip; menu</b> &rarr; <b>Apps</b> &rarr; <b>Install this site as an app</b>." : "Or open the <b>&#8942; menu</b> &rarr; <b>Cast, save and share</b> &rarr; <b>Install page as app</b>.",
++      "Click <b>Install</b>. Study Game opens in its own window and can be pinned to your taskbar or Start menu."] };
++  }
++
++  var lastFocus = null;
++  function closeHelp() {
++    var m = document.getElementById("installHelp");
++    if (m) { m.remove(); document.removeEventListener("keydown", onKey); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
++  }
++  function onKey(e) { if (e.key === "Escape") closeHelp(); }
++  function showHelp() {
++    closeHelp();
++    lastFocus = document.activeElement;
++    var s = steps();
++    var m = document.createElement("div");
++    m.id = "installHelp";
++    m.setAttribute("role", "dialog");
++    m.setAttribute("aria-modal", "true");
++    m.setAttribute("aria-labelledby", "installHelpT");
++    m.innerHTML = '<div class="ih-box"><button class="ih-x" aria-label="Close">&times;</button>' +
++      '<img src="icon-192.png" alt="" width="48" height="48">' +
++      '<h3 id="installHelpT">' + s.title + '</h3>' +
++      '<ol>' + s.list.map(function (x) { return "<li>" + x + "</li>"; }).join("") + '</ol>' +
++      '<button class="btn ih-ok">Got it</button></div>';
++    m.addEventListener("click", function (e) { if (e.target === m || e.target.closest(".ih-x,.ih-ok")) closeHelp(); });
++    document.body.appendChild(m);
++    document.addEventListener("keydown", onKey);
++    m.querySelector(".ih-ok").focus();
++  }
++
++  window.sgInstall = function () {
++    if (installed()) { say("Study Game is already installed"); return; }
++    if (deferred) {
++      var p = deferred; deferred = null;
++      p.prompt();
++      p.userChoice.then(function (c) { if (c && c.outcome === "accepted") say("Installing Study Game\u2026"); }).catch(function () {});
++      return;
++    }
++    showHelp();
++  };
++
++  document.addEventListener("click", function (e) {
++    if (e.target.closest(".installBtn")) { e.preventDefault(); window.sgInstall(); }
++  });
++  refresh();
++})();
+diff --git a/shortcuts.js b/shortcuts.js
+new file mode 100644
+index 0000000..41512f7
+--- /dev/null
++++ b/shortcuts.js
+@@ -0,0 +1,91 @@
++/* Keyboard shortcut blocker + optional Focus mode.
++   Blocks Ctrl/Cmd/Alt combos (Ctrl+I, Ctrl+U, Ctrl+S, Ctrl+Shift+I, Alt+Left...), F1-F12 and the context-menu key.
++   Normal typing, Tab, Enter, Space, arrows and Esc keep working. Copy/paste/undo still work inside text fields.
++   Browsers do NOT let any web page block Ctrl+W, Ctrl+T, Ctrl+N, Ctrl+Tab, Alt+F4 or the Windows key; for those we
++   ask for confirmation while a round is running, and Focus mode asks the browser to capture them where supported. */
++(function () {
++  var KEY = "sg_noshort";
++  var EDIT_OK = { a: 1, c: 1, v: 1, x: 1, z: 1, y: 1 };
++  var lastHint = 0;
++
++  function enabled() { try { return localStorage.getItem(KEY) !== "0"; } catch (e) { return true; } }
++  function setEnabled(v) { try { localStorage.setItem(KEY, v ? "1" : "0"); } catch (e) {} }
++  function say(t) { if (typeof toast === "function") toast(t); }
++
++  function editable(t) {
++    if (!t || !t.tagName) return false;
++    if (t.isContentEditable) return true;
++    if (/^textarea$/i.test(t.tagName)) return true;
++    return /^input$/i.test(t.tagName) && !/^(checkbox|radio|button|submit|reset|range|file|color)$/i.test(t.type || "");
++  }
++
++  function onKey(e) {
++    if (!enabled()) return;
++    if (e.getModifierState && e.getModifierState("AltGraph")) return;   // AltGr is how some layouts type @ € etc.
++    var k = String(e.key || "").toLowerCase();
++    var ed = editable(e.target);
++    var block = false;
++
++    if (e.ctrlKey || e.metaKey) {
++      var ok = ed && !e.altKey && EDIT_OK[k] && (!e.shiftKey || k === "z");   // copy / paste / cut / select all / undo in inputs
++      block = !ok;
++    } else if (e.altKey) {
++      block = !(ed && k.length === 1);                                         // Mac Option+key types symbols
++    } else if (/^f([1-9]|1[0-2])$/.test(k) || k === "contextmenu") {
++      block = true;
++    }
++
++    if (block) {
++      e.preventDefault();
++      e.stopImmediatePropagation();
++      var now = Date.now();
++      if (now - lastHint > 4000) { lastHint = now; say("Keyboard shortcuts are turned off"); }
++    }
++  }
++  addEventListener("keydown", onKey, true);
++
++  // Ctrl+W / Alt+F4 / refresh can't be blocked, so confirm before leaving in the middle of a round.
++  addEventListener("beforeunload", function (e) {
++    if (!enabled()) return;
++    try {
++      var app = document.getElementById("app");
++      if (app && !app.classList.contains("hidden") && S.started && !S.done) { e.preventDefault(); e.returnValue = ""; return ""; }
++    } catch (err) {}
++  });
++
++  // ---- Focus mode: fullscreen + Keyboard Lock (Chrome / Edge). Best effort; other browsers just get fullscreen. ----
++  function fs() { return document.fullscreenElement || document.webkitFullscreenElement; }
++  function focusOn() {
++    var el = document.documentElement;
++    var req = el.requestFullscreen || el.webkitRequestFullscreen;
++    if (!req) { say("Fullscreen isn't supported in this browser"); return; }
++    Promise.resolve(req.call(el)).then(function () {
++      if (navigator.keyboard && navigator.keyboard.lock) {
++        navigator.keyboard.lock().catch(function () {});
++      }
++      say("Focus mode on. Hold Esc to exit");
++    }).catch(function () { say("Couldn't enter fullscreen"); });
++  }
++  function focusOff() {
++    try { if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock(); } catch (e) {}
++    var ex = document.exitFullscreen || document.webkitExitFullscreen;
++    if (ex && fs()) ex.call(document);
++  }
++  document.addEventListener("fullscreenchange", function () {
++    if (!fs()) { try { navigator.keyboard && navigator.keyboard.unlock && navigator.keyboard.unlock(); } catch (e) {} }
++    sync();
++  });
++
++  window.sgShortLabel = function () { return "Shortcut blocking: " + (enabled() ? "On" : "Off"); };
++  function sync() {
++    var b = document.getElementById("shortTog");
++    if (b) { b.textContent = window.sgShortLabel(); b.setAttribute("aria-checked", enabled() ? "true" : "false"); }
++    var f = document.getElementById("focusBtn");
++    if (f) f.textContent = fs() ? "Exit focus mode" : "Focus mode";
++  }
++
++  document.addEventListener("click", function (e) {
++    if (e.target.closest("#shortTog")) { setEnabled(!enabled()); sync(); say(enabled() ? "Shortcuts blocked" : "Shortcuts allowed"); }
++    else if (e.target.closest("#focusBtn")) { fs() ? focusOff() : focusOn(); }
++  });
++})();
+diff --git a/sw.js b/sw.js
+index cbbb620..2fdd359 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,5 +1,5 @@
+-const CACHE="studygame-v5";
+-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","app.css","app.js","fx.css","fx.js","subjects.js","manifest.json","icon-192.png","icon-512.png"])))});
++const CACHE="studygame-v7";
++self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","app.css","app.js","fx.css","fx.js","install.js","shortcuts.js","subjects.js","manifest.json","icon-192.png","icon-512.png"])))});
+ self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+ self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;
+   e.respondWith(fetch(e.request).then(r=>{if(r.ok){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||(e.request.mode==="navigate"?caches.match("index.html"):undefined))))});
+\ No newline at end of file
